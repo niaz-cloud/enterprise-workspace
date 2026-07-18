@@ -1,0 +1,86 @@
+import { siteConfig } from "@/lib/site-config";
+import type { CompanySetting, Prisma } from "@/generated/prisma/client";
+
+/** The required fields needed to first create the singleton row. */
+export function defaultCreateInput(): Pick<
+  Prisma.CompanySettingCreateInput,
+  "companyName" | "legalName" | "tagline" | "description" | "email" | "phone" | "address"
+> {
+  return {
+    companyName: siteConfig.name,
+    legalName: siteConfig.legalName,
+    tagline: siteConfig.tagline,
+    description: siteConfig.description,
+    email: siteConfig.email,
+    phone: siteConfig.phone,
+    address: siteConfig.address,
+  };
+}
+
+/** A full settings view used before the singleton has been saved. */
+export function defaultSettingsView(): CompanySetting {
+  return {
+    id: "singleton",
+    companyName: siteConfig.name,
+    legalName: siteConfig.legalName,
+    tagline: siteConfig.tagline,
+    description: siteConfig.description,
+    email: siteConfig.email,
+    phone: siteConfig.phone,
+    address: siteConfig.address,
+    linkedin: siteConfig.social.linkedin,
+    twitter: siteConfig.social.twitter,
+    github: siteConfig.social.github,
+    facebook: siteConfig.social.facebook,
+    instagram: siteConfig.social.instagram,
+    behance: siteConfig.social.behance,
+    youtube: null,
+    gaId: null,
+    gtmId: null,
+    footerTagline: null,
+    copyright: null,
+    websiteUrl: siteConfig.url,
+    businessHours: null,
+    logoUrl: null,
+    darkLogoUrl: null,
+    faviconUrl: null,
+    appleTouchIconUrl: null,
+    ogImageUrl: null,
+    loginLogoUrl: null,
+    about: null,
+    mission: null,
+    vision: null,
+    coreValues: [],
+    companyStats: null,
+    seoDefaultTitle: null,
+    seoTitleTemplate: null,
+    seoDescription: null,
+    seoKeywords: [],
+    seoCanonicalBase: null,
+    seoTwitterCard: null,
+    seoRobotsIndex: true,
+    googleVerification: null,
+    bingVerification: null,
+    emailSenderName: null,
+    emailSenderAddress: null,
+    emailReplyTo: null,
+    passwordMinLength: 8,
+    passwordRequireComplexity: true,
+    sessionTimeoutMinutes: 0,
+    maxLoginAttempts: 5,
+    lockoutDurationMinutes: 15,
+    twoFactorEnabled: false,
+    defaultLanguage: "en",
+    timeZone: "UTC",
+    dateFormat: "MMM d, yyyy",
+    timeFormat: "h:mm a",
+    currency: "USD",
+    numberFormat: "en-US",
+    maintenanceMode: false,
+    publicRegistration: false,
+    debugMode: false,
+    recaptchaSiteKey: null,
+    cloudinaryCloudName: null,
+    updatedAt: new Date(),
+  };
+}
