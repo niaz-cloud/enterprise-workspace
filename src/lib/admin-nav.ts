@@ -12,6 +12,7 @@ import {
   FolderKanban,
   Building2,
   Settings,
+  Handshake,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,6 +27,7 @@ export type AdminNavItem = {
 export const adminNav: AdminNavItem[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { label: "Sales", href: "/admin/sales", icon: Handshake },
   { label: "Projects", href: "/admin/projects", icon: FolderKanban },
   { label: "Clients", href: "/admin/clients", icon: Building2 },
   { label: "Leads", href: "/admin/leads", icon: Users },

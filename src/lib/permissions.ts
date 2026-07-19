@@ -19,6 +19,13 @@ export const ROLES = {
   DESIGNER: "DESIGNER",
   BUSINESS_ANALYST: "BUSINESS_ANALYST",
   CLIENT: "CLIENT",
+  // Phase 11 — Sales CRM
+  SALES_DIRECTOR: "SALES_DIRECTOR",
+  SALES_MANAGER: "SALES_MANAGER",
+  BUSINESS_DEV_EXECUTIVE: "BUSINESS_DEV_EXECUTIVE",
+  ACCOUNT_EXECUTIVE: "ACCOUNT_EXECUTIVE",
+  ACCOUNT_MANAGER: "ACCOUNT_MANAGER",
+  SALES_VIEWER: "SALES_VIEWER",
 } as const satisfies Record<string, Role>;
 
 /**
@@ -51,6 +58,11 @@ export const PERMISSIONS = {
   VIEW_PROJECTS: "view:projects",
   MANAGE_TASKS: "manage:tasks",
   CLIENT_PORTAL: "access:portal",
+  // Phase 11 — Sales CRM
+  MANAGE_SALES: "manage:sales",
+  VIEW_SALES: "view:sales",
+  MANAGE_PROPOSALS: "manage:proposals",
+  MANAGE_CONTRACTS: "manage:contracts",
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -115,6 +127,31 @@ const PM_MEMBER_PERMISSIONS: Permission[] = [
   PERMISSIONS.MEDIA_VIEW,
 ];
 
+/** Sales leadership: full sales + proposals + contracts, plus onboarding rights. */
+const SALES_LEAD_PERMISSIONS: Permission[] = [
+  PERMISSIONS.ACCESS_DASHBOARD,
+  PERMISSIONS.MANAGE_LEADS,
+  PERMISSIONS.MANAGE_SALES,
+  PERMISSIONS.VIEW_SALES,
+  PERMISSIONS.MANAGE_PROPOSALS,
+  PERMISSIONS.MANAGE_CONTRACTS,
+  // Onboarding a won deal creates a client + project.
+  PERMISSIONS.MANAGE_CLIENTS,
+  PERMISSIONS.MANAGE_PROJECTS,
+  PERMISSIONS.MEDIA_VIEW,
+  PERMISSIONS.MEDIA_UPLOAD,
+];
+
+/** Reps: work the pipeline and build proposals. */
+const SALES_REP_PERMISSIONS: Permission[] = [
+  PERMISSIONS.ACCESS_DASHBOARD,
+  PERMISSIONS.MANAGE_LEADS,
+  PERMISSIONS.MANAGE_SALES,
+  PERMISSIONS.VIEW_SALES,
+  PERMISSIONS.MANAGE_PROPOSALS,
+  PERMISSIONS.MEDIA_VIEW,
+];
+
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   [ROLES.SUPER_ADMIN]: ALL_PERMISSIONS,
   [ROLES.MARKETING]: CMS_PERMISSIONS,
@@ -128,6 +165,19 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   [ROLES.BUSINESS_ANALYST]: PM_MEMBER_PERMISSIONS,
   // Clients only reach the portal — never the admin dashboard.
   [ROLES.CLIENT]: [PERMISSIONS.CLIENT_PORTAL],
+  // Sales roles
+  [ROLES.SALES_DIRECTOR]: [...SALES_LEAD_PERMISSIONS, PERMISSIONS.MANAGE_USERS],
+  [ROLES.SALES_MANAGER]: SALES_LEAD_PERMISSIONS,
+  [ROLES.BUSINESS_DEV_EXECUTIVE]: SALES_REP_PERMISSIONS,
+  [ROLES.ACCOUNT_EXECUTIVE]: SALES_REP_PERMISSIONS,
+  [ROLES.ACCOUNT_MANAGER]: [
+    PERMISSIONS.ACCESS_DASHBOARD,
+    PERMISSIONS.MANAGE_SALES,
+    PERMISSIONS.VIEW_SALES,
+    PERMISSIONS.MANAGE_CONTRACTS,
+    PERMISSIONS.MANAGE_CLIENTS,
+  ],
+  [ROLES.SALES_VIEWER]: [PERMISSIONS.ACCESS_DASHBOARD, PERMISSIONS.VIEW_SALES],
 };
 
 function isRole(value: string): value is Role {
@@ -156,6 +206,12 @@ export const ROLE_LABELS: Record<Role, string> = {
   [ROLES.DESIGNER]: "Designer",
   [ROLES.BUSINESS_ANALYST]: "Business Analyst",
   [ROLES.CLIENT]: "Client",
+  [ROLES.SALES_DIRECTOR]: "Sales Director",
+  [ROLES.SALES_MANAGER]: "Sales Manager",
+  [ROLES.BUSINESS_DEV_EXECUTIVE]: "Business Development Executive",
+  [ROLES.ACCOUNT_EXECUTIVE]: "Account Executive",
+  [ROLES.ACCOUNT_MANAGER]: "Account Manager",
+  [ROLES.SALES_VIEWER]: "Sales Viewer",
 };
 
 export function roleLabel(role: string): string {
