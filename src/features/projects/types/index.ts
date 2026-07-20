@@ -41,6 +41,17 @@ export type ClientListItem = {
   createdAt: Date;
 };
 
+/** A published client shown in the public "Trusted by" homepage section. */
+export type HomepageClient = {
+  id: string;
+  companyName: string;
+  logoUrl: string | null;
+  industry: string | null;
+  country: string | null;
+  website: string | null;
+  shortDescription: string | null;
+};
+
 export type ProjectListItem = {
   id: string;
   name: string;

@@ -14,6 +14,10 @@ export const clientService = {
   listSelectable() {
     return clientRepository.listSelectable();
   },
+  /** Published clients for the public homepage "Trusted by" showcase. */
+  listForHomepage() {
+    return clientRepository.listForHomepage();
+  },
   forUser(userId: string) {
     return clientRepository.forUser(userId);
   },

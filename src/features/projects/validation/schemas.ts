@@ -42,6 +42,11 @@ export const clientSchema = z.object({
   logoUrl: optStr(400),
   notes: optStr(2000),
   status: z.enum(CLIENT_STATUS).default("PROSPECT"),
+  // Public "Trusted by" homepage showcase
+  shortDescription: optStr(500),
+  displayOrder: z.coerce.number().int().min(0).max(100000).optional().transform((v) => v ?? 0),
+  showOnHomepage: z.coerce.boolean().optional().transform((v) => !!v),
+  published: z.coerce.boolean().optional().transform((v) => v !== false),
 });
 export type ClientInput = z.infer<typeof clientSchema>;
 

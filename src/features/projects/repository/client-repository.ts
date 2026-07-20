@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { resolvePagination, buildPaginationMeta, type Paginated } from "@/lib/pagination";
-import type { ClientListItem } from "@/features/projects/types";
+import type { ClientListItem, HomepageClient } from "@/features/projects/types";
 import type { ClientFilterInput } from "@/features/projects/validation/schemas";
 
 export const clientRepository = {
@@ -63,6 +63,15 @@ export const clientRepository = {
 
   findById(id: string) {
     return db.client.findUnique({ where: { id } });
+  },
+
+  /** Published clients flagged for the public homepage "Trusted by" section. */
+  listForHomepage(): Promise<HomepageClient[]> {
+    return db.client.findMany({
+      where: { showOnHomepage: true, published: true, isArchived: false },
+      orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
+      select: { id: true, companyName: true, logoUrl: true, industry: true, country: true, website: true, shortDescription: true },
+    });
   },
 
   /** The Client a portal user is linked to (via User.clientId). */

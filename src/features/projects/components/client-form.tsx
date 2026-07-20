@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/components/ui/toast";
 import { MediaImageInput } from "@/features/media/components/media-image-input";
 import { createClientAction, updateClientAction } from "@/features/projects/actions/client-actions";
@@ -34,6 +35,10 @@ export function ClientForm({ client }: { client?: Client }) {
     logoUrl: s(client?.logoUrl),
     notes: s(client?.notes),
     status: (client?.status ?? "PROSPECT") as (typeof STATUSES)[number],
+    shortDescription: s(client?.shortDescription),
+    displayOrder: client?.displayOrder ?? 0,
+    showOnHomepage: client?.showOnHomepage ?? false,
+    published: client?.published ?? true,
   });
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => setForm((p) => ({ ...p, [k]: v }));
 
@@ -99,6 +104,38 @@ export function ClientForm({ client }: { client?: Client }) {
           label="Logo"
         />
       </div>
+
+      {/* Public homepage "Trusted by" showcase */}
+      <fieldset className="space-y-4 rounded-xl border border-border bg-card/50 p-5">
+        <legend className="px-1 text-sm font-semibold text-foreground">Homepage showcase</legend>
+        <p className="-mt-1 text-xs text-muted-foreground">
+          Control whether this client appears in the public &ldquo;Trusted by&rdquo; section on the homepage.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="flex items-center gap-2.5 text-sm text-foreground">
+            <Checkbox checked={form.showOnHomepage} onCheckedChange={(v) => set("showOnHomepage", v === true)} />
+            Show on homepage
+          </label>
+          <label className="flex items-center gap-2.5 text-sm text-foreground">
+            <Checkbox checked={form.published} onCheckedChange={(v) => set("published", v === true)} />
+            Published (publicly visible)
+          </label>
+          <div className="space-y-1.5">
+            <Label>Display order</Label>
+            <Input type="number" min={0} value={form.displayOrder} onChange={(e) => set("displayOrder", Number(e.target.value))} />
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label>Short description</Label>
+          <Textarea
+            value={form.shortDescription}
+            onChange={(e) => set("shortDescription", e.target.value)}
+            rows={2}
+            placeholder="One line shown with the logo (optional)."
+          />
+        </div>
+      </fieldset>
+
       <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           Cancel

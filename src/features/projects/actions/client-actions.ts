@@ -10,6 +10,8 @@ import { type ActionResult, actionError } from "@/features/projects/lib/action-r
 
 function revalidate() {
   revalidatePath("/admin/clients", "layout");
+  // Client changes can affect the public homepage "Trusted by" showcase.
+  revalidatePath("/", "layout");
 }
 
 export async function createClientAction(input: unknown): Promise<ActionResult> {
