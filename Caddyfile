@@ -1,0 +1,17 @@
+# Production HTTPS reverse proxy. DOMAIN is supplied via the environment
+# (see .env.production.example) — Caddy automatically provisions and renews
+# a Let's Encrypt certificate for a real public domain. For local/disposable
+# testing, set DOMAIN=localhost and Caddy falls back to its internal
+# self-signed CA (see docs/deployment.md's troubleshooting section).
+{$DOMAIN} {
+	# Caddy's reverse_proxy forwards X-Forwarded-{Proto,For,Host} (and sets
+	# Host) to the upstream by default — no header_up overrides needed. This
+	# is what makes AUTH_TRUST_HOST=true safe: Auth.js trusts these headers
+	# only because Caddy, not the client, is the one setting them.
+	reverse_proxy app:3000
+
+	encode gzip zstd
+
+	# Don't advertise the proxy implementation.
+	header -Server
+}

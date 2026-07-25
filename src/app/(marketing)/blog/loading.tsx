@@ -3,7 +3,7 @@ import { PostCardSkeleton } from "@/features/blog/components/post-card-skeleton"
 
 export default function BlogLoading() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+    <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-2xl space-y-4 text-center">
         <Skeleton className="mx-auto h-4 w-32" />
         <Skeleton className="mx-auto h-10 w-3/4" />

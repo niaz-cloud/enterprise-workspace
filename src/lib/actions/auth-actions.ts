@@ -32,7 +32,12 @@ export async function loginAction(
     return {};
   } catch (error) {
     if (error instanceof AuthError) {
-      switch (error.type) {
+      // error.type is typed as the built-in ErrorType union; cast to string so
+      // our custom TooManyLoginAttemptsError.type (set via a static override
+      // in src/auth.ts) can be compared without widening that union.
+      switch (error.type as string) {
+        case "TooManyLoginAttemptsError":
+          return { error: "Too many failed attempts. Please wait a few minutes and try again." };
         case "CredentialsSignin":
           return { error: "Invalid email or password." };
         default:

@@ -81,7 +81,7 @@ export default async function ApplicationDetailPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">
               {application.firstName} {application.lastName}
             </h1>
             <ApplicationStatusBadge status={application.status} archived={application.isArchived} />

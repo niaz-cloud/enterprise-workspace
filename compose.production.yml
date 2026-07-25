@@ -1,0 +1,159 @@
+# Production stack: app + postgres + a one-shot migration job + a Caddy
+# HTTPS reverse proxy. Entirely separate from the developer docker-compose.yml
+# (which only runs a local Postgres) — different services, no shared
+# container names, no shared volumes. Docker Compose auto-namespaces
+# containers/volumes/networks by *project name*, so running this file under a
+# distinct project name (`docker compose -f compose.production.yml -p
+# <name> ...`) is what keeps it isolated from both the dev stack and any
+# other environment, not anything hardcoded in this file.
+#
+# Usage:
+#   cp .env.production.example .env   # fill in real values, never commit
+#   docker compose -f compose.production.yml up -d
+#
+# By default every service pulls its published image from GHCR — this is the
+# intended production path (built once in CI, where a temporary DB service
+# container is available; see .github/workflows/publish.yml). Passing
+# `--build` rebuilds locally instead, which is more of a testing/dev
+# convenience: the build sections use `network: host` (the only mode
+# BuildKit's default builder supports besides `none` — a custom
+# Compose-defined bridge network is NOT reachable from a build's RUN steps,
+# only from the running containers afterward), so `next build`'s
+# generateStaticParams pages need a database reachable at `localhost` from
+# the build, with the schema already migrated (rows are optional). E.g. with
+# the existing dev docker-compose.yml's postgres already up on host port 5434:
+#   docker compose -f compose.production.yml build \
+#     --build-arg DATABASE_URL=postgresql://postgres:postgres@localhost:5434/nexoratech migrate app
+#   docker compose -f compose.production.yml up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # No `ports:` — only reachable from other services on the private network.
+    stop_grace_period: 30s
+    networks:
+      - app_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # One-shot: applies pending Prisma migrations, then exits. `app` won't
+  # start until this completes successfully (depends_on condition below).
+  # Never runs `migrate dev`, never resets, never seeds automatically.
+  migrate:
+    image: ${APP_IMAGE:-ghcr.io/niaz-cloud/enterprise-workspace}:${IMAGE_TAG:-latest}-migrator
+    build:
+      context: .
+      target: migrator
+      network: host
+      args:
+        # Deliberately a SEPARATE var from the runtime DATABASE_URL below:
+        # the build needs something reachable at `localhost` (network: host),
+        # the running container needs the compose-network `postgres` hostname.
+        # Defaults to the runtime value so a plain `--build` still works when
+        # they happen to coincide (e.g. building on the same host Postgres is
+        # exposed on); override explicitly otherwise (see usage note above).
+        DATABASE_URL: ${BUILD_DATABASE_URL:-${DATABASE_URL:?DATABASE_URL is required}}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+    networks:
+      - app_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    image: ${APP_IMAGE:-ghcr.io/niaz-cloud/enterprise-workspace}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      target: runner
+      network: host
+      args:
+        # Deliberately a SEPARATE var from the runtime DATABASE_URL below:
+        # the build needs something reachable at `localhost` (network: host),
+        # the running container needs the compose-network `postgres` hostname.
+        # Defaults to the runtime value so a plain `--build` still works when
+        # they happen to coincide (e.g. building on the same host Postgres is
+        # exposed on); override explicitly otherwise (see usage note above).
+        DATABASE_URL: ${BUILD_DATABASE_URL:-${DATABASE_URL:?DATABASE_URL is required}}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET is required}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:?NEXTAUTH_URL is required}
+      AUTH_TRUST_HOST: "true"
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:?CLOUDINARY_CLOUD_NAME is required}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:?CLOUDINARY_API_KEY is required}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:?CLOUDINARY_API_SECRET is required}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      LEADS_NOTIFY_EMAIL: ${LEADS_NOTIFY_EMAIL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    # No source bind mount — the image is immutable; code changes ship via a
+    # new image tag, not a live-mounted volume. No host `ports:` either —
+    # Caddy is the only public entrypoint (internal port 3000 stays private
+    # to the compose network).
+    stop_grace_period: 15s
+    networks:
+      - app_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN is required (e.g. app.example.com, or localhost for local testing)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - app_net
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  app_net:
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

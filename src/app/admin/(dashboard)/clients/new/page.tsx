@@ -16,7 +16,7 @@ export default async function NewClientPage() {
         <Link href="/admin/clients" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" /> Back to clients
         </Link>
-        <h1 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-foreground">New client</h1>
+        <h1 className="mt-3 font-heading text-admin-title font-semibold tracking-tight text-foreground">New client</h1>
       </div>
       <ClientForm />
     </div>

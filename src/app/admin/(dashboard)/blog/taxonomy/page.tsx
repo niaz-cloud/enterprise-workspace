@@ -26,7 +26,7 @@ export default async function BlogTaxonomyPage() {
         <Link href="/admin/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" />Back to articles
         </Link>
-        <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-foreground">Categories &amp; Tags</h1>
+        <h1 className="mt-4 font-heading text-admin-title font-semibold tracking-tight text-foreground">Categories &amp; Tags</h1>
         <p className="mt-1 text-sm text-muted-foreground">Organize articles into categories and tags.</p>
       </div>
       <TaxonomyManager categories={categories} tags={tags} />

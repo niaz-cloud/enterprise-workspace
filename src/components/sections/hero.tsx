@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
-import { ArrowRight, PlayCircle, CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { deliveryProcess } from "@/lib/services-data";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -17,42 +18,28 @@ const fadeUp: Variants = {
   }),
 };
 
-const deliveryChecks = [
-  "Senior engineers, embedded in your team",
-  "European time-zone overlap, every day",
-  "Security-first, audit-ready delivery",
-];
-
 export function Hero() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="relative overflow-hidden bg-section text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div
-        className="pointer-events-none absolute -top-32 left-1/4 size-[32rem] rounded-full opacity-10 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -right-20 top-40 size-[26rem] rounded-full opacity-[0.08] blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, var(--success) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute -top-32 left-1/4 size-[26rem] rounded-full opacity-[0.05] blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 pb-24 pt-20 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-32 lg:pt-28">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-16 px-5 pb-20 pt-20 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28 lg:pt-28">
         <div className="lg:col-span-7">
           <motion.div
             custom={0}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium text-foreground/70"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary"
           >
-            <span className="size-1.5 rounded-full bg-success" />
-            Offshore engineering partner for EU &amp; UK enterprises
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+            Engineering progress you can see
           </motion.div>
 
           <motion.h1
@@ -60,9 +47,9 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+            className="mt-6 max-w-2xl text-balance text-display font-bold leading-[1.05] tracking-tight"
           >
-            Build Dedicated Software Teams That Scale Your Business
+            Software delivery you can track from day one to release.
           </motion.h1>
 
           <motion.p
@@ -72,10 +59,9 @@ export function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-muted-foreground"
           >
-            Nexora Tech embeds senior engineers into your organization —
-            enterprise-grade delivery, transparent process, and a European
-            work culture, backed by Bangladesh&apos;s deepest technical talent
-            pool.
+            Midvoy embeds senior engineering teams into your organization —
+            clear architecture decisions, documented quality gates, and a
+            delivery process your team can see move, sprint after sprint.
           </motion.p>
 
           <motion.div
@@ -83,110 +69,66 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
+            className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center"
           >
-            <Button
-              size="lg"
-              render={<Link href="/contact" />}
-              nativeButton={false}
-              className="group h-12 px-6 text-[0.95rem]"
-            >
+            <Button size="lg" render={<Link href="/contact" />} nativeButton={false} className="group">
               Book a Discovery Call
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="size-4 transition-transform duration-[var(--duration-hover)] group-hover:translate-x-0.5" />
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              render={<Link href="/case-studies" />}
-              nativeButton={false}
-              className="h-12 px-6 text-[0.95rem]"
+            <Link
+              href="/case-studies"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 hover:text-foreground"
             >
-              <PlayCircle className="size-4" />
-              View Case Studies
-            </Button>
+              View case studies
+              <ArrowRight className="size-3.5 transition-transform duration-[var(--duration-hover)] group-hover:translate-x-0.5" />
+            </Link>
           </motion.div>
 
-          <motion.ul
+          <motion.p
             custom={4}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-10 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2.5"
+            className="mt-8 text-xs text-muted-foreground"
           >
-            {deliveryChecks.map((check) => (
-              <li
-                key={check}
-                className="flex items-center gap-2 text-sm text-muted-foreground"
-              >
-                <CheckCircle2 className="size-4 shrink-0 text-success" />
-                {check}
-              </li>
-            ))}
-          </motion.ul>
+            Response within 24 hours for new inquiries.
+          </motion.p>
         </div>
 
+        {/* The Delivery Signal — the same stage-path grammar used across the
+            site, shown here as a compact preview of the full process below. */}
         <div className="relative lg:col-span-5">
           <motion.div
-            initial={{ opacity: 0, y: 24, rotate: -2 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto mt-4 w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl shadow-black/5"
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0.3 : 0.8, delay: 0.3, ease: EASE_OUT }}
+            className="relative mx-auto w-full max-w-md rounded-xl border border-border bg-card p-6"
           >
-            <div className="flex items-center gap-1.5 pb-4">
-              <span className="size-2.5 rounded-full bg-destructive/60" />
-              <span className="size-2.5 rounded-full bg-[oklch(0.75_0.15_80)]" />
-              <span className="size-2.5 rounded-full bg-success/70" />
-              <span className="ml-3 text-xs text-muted-foreground">
-                delivery-pipeline.yml
-              </span>
-            </div>
-            <div className="space-y-3">
-              {[
-                { label: "Sprint velocity", value: 94, tone: "primary" },
-                { label: "Test coverage", value: 88, tone: "success" },
-                { label: "Uptime SLA", value: 99, tone: "primary" },
-              ].map((row, i) => (
-                <motion.div
-                  key={row.label}
-                  initial={{ opacity: 0, x: -12 }}
+            <span className="text-xs font-medium text-muted-foreground">Delivery signal</span>
+            <ol className="relative mt-5 space-y-5 border-l border-border pl-5">
+              {deliveryProcess.map((stage, i) => (
+                <motion.li
+                  key={stage.title}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.6 + i * 0.12 }}
-                  className="rounded-lg border border-border bg-secondary/50 p-3"
+                  transition={{ duration: reduceMotion ? 0.2 : 0.45, delay: reduceMotion ? 0 : 0.5 + i * 0.1 }}
+                  className="relative"
                 >
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>{row.label}</span>
-                    <span className="font-mono text-foreground/80">
-                      {row.value}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${row.value}%` }}
-                      transition={{ duration: 1, delay: 0.8 + i * 0.12, ease: "easeOut" }}
-                      className={
-                        row.tone === "success" ? "h-full bg-success" : "h-full bg-primary"
-                      }
-                    />
-                  </div>
-                </motion.div>
+                  <span
+                    aria-hidden="true"
+                    className={
+                      i === 0
+                        ? "absolute -left-[23px] top-0.5 size-3 rounded-full border-2 border-background bg-primary"
+                        : "absolute -left-[21px] top-1 size-2 rounded-full bg-border"
+                    }
+                  />
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="mt-0.5 text-sm font-medium text-foreground">{stage.title}</p>
+                </motion.li>
               ))}
-            </div>
-            <div className="mt-4 flex items-center justify-between rounded-lg bg-success/10 px-3 py-2.5 text-xs text-success">
-              <span className="font-medium">All checks passed</span>
-              <CheckCircle2 className="size-4" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-6 -left-6 hidden rounded-xl border border-border bg-card px-4 py-3 text-xs shadow-lg sm:block"
-          >
-            <div className="font-semibold text-foreground">
-              4h response time
-            </div>
-            <div className="text-muted-foreground">Avg. client query</div>
+            </ol>
           </motion.div>
         </div>
       </div>

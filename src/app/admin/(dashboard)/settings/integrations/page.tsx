@@ -30,7 +30,7 @@ export default async function IntegrationsSettingsPage() {
           {secrets.map((s) => (
             <li key={s.label} className="flex items-center justify-between py-2.5 text-sm">
               <span className="text-foreground">{s.label}</span>
-              <span className={`inline-flex items-center gap-1 text-xs ${s.configured ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}>
+              <span className={`inline-flex items-center gap-1 text-xs ${s.configured ? "text-success" : "text-muted-foreground"}`}>
                 {s.configured ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
                 {s.configured ? "Configured" : "Not set"}
               </span>

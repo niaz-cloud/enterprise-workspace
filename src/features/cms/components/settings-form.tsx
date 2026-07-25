@@ -89,7 +89,7 @@ export function SettingsForm({ settings }: { settings: CompanySettingsModel }) {
         </div>
         <div className="mt-4">{text("description", "Description", { area: true })}</div>
         <div className="mt-4">{text("footerTagline", "Footer tagline", { area: true })}</div>
-        <div className="mt-4">{text("copyright", "Copyright line", { placeholder: "© 2026 Nexora Technologies Ltd." })}</div>
+        <div className="mt-4">{text("copyright", "Copyright line", { placeholder: "© 2026 Midvoy" })}</div>
       </div>
 
       <div className="rounded-xl border border-border bg-card p-6">

@@ -14,7 +14,7 @@ const steps = [
 
 export function DiscoveryCallCta() {
   return (
-    <section className="border-t border-border bg-section py-24">
+    <section className="border-t border-border bg-section py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

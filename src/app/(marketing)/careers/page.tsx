@@ -12,6 +12,7 @@ import { Faq } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { careersFaq } from "@/lib/careers-data";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 import { jobService } from "@/features/careers/services/job-service";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Careers | ${siteConfig.name}`,
     description:
-      "Engineering, design, and QA roles at Nexora Tech — modern stack, international clients, transparent culture.",
+      "Engineering, design, and QA roles at Midvoy — modern stack, international clients, transparent culture.",
   },
 };
 
@@ -70,13 +71,13 @@ export default async function CareersPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
       {jobPostingsLd.map((job, i) => (
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(job) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(job) }}
         />
       ))}
 

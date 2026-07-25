@@ -11,7 +11,7 @@ import { BlogPagination } from "@/features/blog/components/blog-pagination";
 export const metadata: Metadata = {
   title: "Knowledge Center",
   description:
-    "Engineering articles, technical deep-dives, company news, and technology insights from the Nexora Tech team.",
+    "Engineering articles, technical deep-dives, company news, and technology insights from the Midvoy team.",
   alternates: { canonical: "/blog" },
 };
 
@@ -49,7 +49,7 @@ export default async function BlogIndexPage({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+    <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8 lg:py-20">
       <header className="mx-auto max-w-2xl text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Knowledge Center</span>
         <h1 className="mt-3 text-balance font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
@@ -70,7 +70,7 @@ export default async function BlogIndexPage({
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <Link
               href="/blog"
-              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${!categorySlug ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}`}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${!categorySlug ? "bg-foreground text-background" : "bg-muted text-foreground/70 hover:bg-muted/70"}`}
             >
               All
             </Link>
@@ -78,7 +78,7 @@ export default async function BlogIndexPage({
               <Link
                 key={c.slug}
                 href={`/blog/category/${c.slug}`}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${categorySlug === c.slug ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}`}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${categorySlug === c.slug ? "bg-foreground text-background" : "bg-muted text-foreground/70 hover:bg-muted/70"}`}
               >
                 {c.name}
               </Link>

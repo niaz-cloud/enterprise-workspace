@@ -26,7 +26,7 @@ export default async function NewJobPage() {
           <ArrowLeft className="size-3.5" />
           Back to jobs
         </Link>
-        <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="mt-4 font-heading text-admin-title font-semibold tracking-tight text-foreground">
           New job
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">

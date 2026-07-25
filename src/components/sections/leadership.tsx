@@ -11,8 +11,8 @@ const roles = [
 
 export function Leadership() {
   return (
-    <section className="bg-background py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Leadership Team"
           title="The people accountable for delivery"

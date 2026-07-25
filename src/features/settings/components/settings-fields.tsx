@@ -227,8 +227,13 @@ export function TagListField({
 
 export function SubmitBar({ dirty, pending }: { dirty: boolean; pending: boolean }) {
   return (
-    <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
-      {dirty && <span className="text-xs text-amber-600 dark:text-amber-400">Unsaved changes</span>}
+    <div
+      className={cn(
+        "flex items-center justify-end gap-3 border-t border-border pt-4",
+        dirty && "sticky bottom-0 -mx-6 mt-2 bg-background/95 px-6 pb-4 backdrop-blur-sm"
+      )}
+    >
+      {dirty && <span className="text-xs text-warning">Unsaved changes</span>}
       <Button type="submit" disabled={!dirty || pending}>
         {pending && <LoaderCircle className="size-4 animate-spin" />}
         Save changes

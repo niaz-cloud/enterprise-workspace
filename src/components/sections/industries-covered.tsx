@@ -5,7 +5,7 @@ import { industriesCovered } from "@/lib/case-studies-data";
 
 export function IndustriesCovered() {
   return (
-    <section className="bg-background py-24">
+    <section className="bg-background py-20">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
         <SectionHeading
           eyebrow="Industries Covered"

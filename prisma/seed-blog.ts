@@ -17,8 +17,8 @@ const CATEGORIES = ["Engineering", "Cloud", "AI", "Backend", "Frontend", "DevOps
 const TAGS = ["Next.js", "React", "Node.js", "TypeScript", "Docker", "AWS", "PostgreSQL", "Kubernetes"];
 
 const AUTHORS = [
-  { name: "Ayesha Rahman", position: "Principal Engineer", bio: "Ayesha leads platform engineering at Nexora Tech, focusing on distributed systems and developer experience.", email: "ayesha@nexoratech.com", linkedin: "https://linkedin.com/in/ayesha", github: "https://github.com/ayesha" },
-  { name: "Tobias Meyer", position: "Cloud Architect", bio: "Tobias designs resilient cloud infrastructure for European enterprises and writes about DevOps culture.", email: "tobias@nexoratech.com", linkedin: "https://linkedin.com/in/tobias", github: null },
+  { name: "Ayesha Rahman", position: "Principal Engineer", bio: "Ayesha leads platform engineering at Midvoy, focusing on distributed systems and developer experience.", email: "ayesha@midvoy.com", linkedin: "https://linkedin.com/in/ayesha", github: "https://github.com/ayesha" },
+  { name: "Tobias Meyer", position: "Cloud Architect", bio: "Tobias designs resilient cloud infrastructure for European enterprises and writes about DevOps culture.", email: "tobias@midvoy.com", linkedin: "https://linkedin.com/in/tobias", github: null },
 ];
 
 function post(title: string, excerpt: string): { title: string; excerpt: string; content: Prisma.InputJsonValue } {

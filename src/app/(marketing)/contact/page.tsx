@@ -12,15 +12,16 @@ import { SocialLinks } from "@/components/sections/social-links";
 import { CtaBand } from "@/components/sections/cta-band";
 import { contactFaq } from "@/lib/contact-data";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a discovery call with Nexora Tech to scope a dedicated development team, custom software project, or cloud engagement — response within 24 hours.",
+    "Book a discovery call with Midvoy to scope a dedicated development team, custom software project, or cloud engagement — response within 24 hours.",
   openGraph: {
     title: `Contact | ${siteConfig.name}`,
     description:
-      "Book a discovery call to scope your next software engagement with Nexora Tech.",
+      "Book a discovery call to scope your next software engagement with Midvoy.",
   },
 };
 
@@ -37,7 +38,7 @@ export default function ContactPage() {
   const contactPageLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "Contact Nexora Tech",
+    name: `Contact ${siteConfig.name}`,
     url: `${siteConfig.url}/contact`,
     about: {
       "@type": "Organization",
@@ -51,11 +52,11 @@ export default function ContactPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(contactPageLd) }}
       />
 
       <ContactHero />

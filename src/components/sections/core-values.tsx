@@ -24,27 +24,28 @@ export function CoreValues({
   items?: readonly ValueItem[];
 }) {
   return (
-    <section className="border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 divide-y divide-border border-y border-border">
           {items.map((value, i) => (
             <motion.div
               key={value.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
-              className="rounded-xl border border-border bg-card p-6"
+              transition={{ duration: 0.45, delay: (i % 4) * 0.06 }}
+              className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
             >
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <value.icon className="size-5" strokeWidth={1.75} />
+              <div className="flex items-center gap-3 sm:col-span-4">
+                <span className="font-mono text-sm text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <value.icon className="size-4.5 text-primary" strokeWidth={1.75} />
+                <h3 className="font-semibold text-foreground">{value.title}</h3>
               </div>
-              <h3 className="mt-4 font-semibold text-foreground">
-                {value.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-muted-foreground sm:col-span-8">
                 {value.description}
               </p>
             </motion.div>

@@ -29,19 +29,19 @@ export default function GlobalError({
           padding: "3rem 1.5rem",
           fontFamily:
             "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-          background: "#f8fafc",
-          color: "#0f172a",
+          background: "#f3f6fa",
+          color: "#101828",
           textAlign: "center",
         }}
       >
         <div style={{ maxWidth: "28rem" }}>
-          <p style={{ fontSize: "3rem", fontWeight: 700, color: "#2563eb", margin: 0 }}>
+          <p style={{ fontSize: "3rem", fontWeight: 700, color: "#1d4ed8", margin: 0 }}>
             500
           </p>
           <h1 style={{ fontSize: "1.5rem", fontWeight: 600, marginTop: "1rem" }}>
             Something went wrong
           </h1>
-          <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#475569" }}>
+          <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#526176" }}>
             An unexpected error occurred. Please try again.
           </p>
           <button
@@ -51,7 +51,7 @@ export default function GlobalError({
               padding: "0.625rem 1.25rem",
               borderRadius: "0.5rem",
               border: "none",
-              background: "#2563eb",
+              background: "#1d4ed8",
               color: "#ffffff",
               fontSize: "0.875rem",
               fontWeight: 600,

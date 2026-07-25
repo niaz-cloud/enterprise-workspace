@@ -20,7 +20,7 @@ import {
 
 import { TechBadge } from "@/components/ui/tech-badge";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ProcessSteps } from "@/components/ui/process-steps";
+import { DeliverySignal } from "@/components/ui/delivery-signal";
 import { ArchitectureDiagram } from "@/components/ui/architecture-diagram";
 import { DeviceMockup } from "@/components/ui/device-mockup";
 import { CaseStudyCover } from "@/components/sections/case-study-cover";
@@ -34,6 +34,7 @@ import {
 } from "@/lib/case-studies-data";
 import { deliveryProcess } from "@/lib/services-data";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -112,17 +113,17 @@ export default async function CaseStudyDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-section text-foreground">
         <div className="pointer-events-none absolute inset-0 bg-grid" />
-        <div className="relative mx-auto max-w-6xl px-6 py-16 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-6 py-14 lg:px-8">
           <nav className="text-xs text-muted-foreground">
             <Link href="/case-studies" className="hover:text-foreground">
               Case Studies
@@ -202,7 +203,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Solution & Key Features */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Our Solution" title="What we built" align="left" className="mx-0" />
           <p className="mt-4 max-w-3xl text-balance leading-relaxed text-muted-foreground">
             {caseStudy.solution}
@@ -224,7 +225,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Architecture */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Architecture"
             title="How the system fits together"
@@ -238,17 +239,17 @@ export default async function CaseStudyDetailPage({
 
       {/* Development Process */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Development Process" title="How this engagement ran" />
           <div className="mt-12">
-            <ProcessSteps steps={deliveryProcess} />
+            <DeliverySignal stages={deliveryProcess} />
           </div>
         </div>
       </section>
 
       {/* Technology Stack */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Technology Stack" title="Built with" />
           <div className="mt-10 flex flex-wrap justify-center gap-2.5">
             {caseStudy.techStack.map((tech) => (
@@ -260,7 +261,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Screenshots */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Product Walkthrough"
             title="Web, mobile, and admin experience"
@@ -294,18 +295,17 @@ export default async function CaseStudyDetailPage({
 
       {/* Engineering deep dive */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <SectionHeading eyebrow="Engineering Detail" title="Security, scale, and delivery discipline" />
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {engineeringDeepDive(caseStudy).map((item) => (
-              <div key={item.title} className="rounded-xl border border-border bg-card p-6">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <item.icon className="size-5" strokeWidth={1.75} />
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Engineering Detail" title="Security, scale, and delivery discipline" align="left" className="mx-0" />
+          <div className="mt-10 divide-y divide-border border-y border-border">
+            {engineeringDeepDive(caseStudy).map((item, i) => (
+              <div key={item.title} className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6">
+                <div className="flex items-center gap-3 sm:col-span-4">
+                  <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <item.icon className="size-4.5 text-primary" strokeWidth={1.75} />
+                  <h3 className="font-semibold text-foreground">{item.title}</h3>
                 </div>
-                <h3 className="mt-4 font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.copy}
-                </p>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:col-span-8">{item.copy}</p>
               </div>
             ))}
           </div>
@@ -314,7 +314,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Business impact & ROI */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Business Impact"
             title="Performance improvements & ROI"
@@ -340,7 +340,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Testimonial */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <TestimonialCard testimonial={caseStudy.testimonial} />
         </div>
       </section>
@@ -348,7 +348,7 @@ export default async function CaseStudyDetailPage({
       {/* Related projects */}
       {related.length > 0 && (
         <section className="border-t border-border bg-section py-20">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Related Projects" title="More engagements like this one" />
             <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((project) => (
@@ -361,7 +361,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Next project navigation */}
       <section className="bg-background py-10">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <Link
             href={`/case-studies/${next.slug}`}
             className="group flex items-center justify-between rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/30"

@@ -72,7 +72,7 @@ export default async function LeadDetailPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+            <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">
               {lead.companyName}
             </h1>
             <LeadStatusBadge status={lead.status} archived={lead.isArchived} />

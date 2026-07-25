@@ -17,11 +17,13 @@ export type BlogActionResult =
   | { ok: true; id?: string; status?: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string[] | undefined> };
 
-function revalidate(slug?: string) {
+function revalidate(slug?: string, categorySlugs: string[] = [], tagSlugs: string[] = []) {
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   revalidatePath("/admin");
   if (slug) revalidatePath(`/blog/${slug}`);
+  for (const s of categorySlugs) revalidatePath(`/blog/category/${s}`);
+  for (const s of tagSlugs) revalidatePath(`/blog/tag/${s}`);
 }
 
 function toError(error: unknown, fallback: string): BlogActionResult {
@@ -84,7 +86,8 @@ async function lifecycle(
   if (!guard.ok) return guard;
   try {
     await fn(guard.user.id);
-    revalidate();
+    const info = await postService.revalidationInfo(id);
+    revalidate(info?.slug, info?.categorySlugs, info?.tagSlugs);
     return { ok: true, id };
   } catch (error) {
     return toError(error, fallback);
@@ -117,8 +120,9 @@ export async function deletePostAction(id: string): Promise<BlogActionResult> {
   const guard = await requireBlog(PERMISSIONS.DELETE_BLOG, "You don't have permission to delete.");
   if (!guard.ok) return guard;
   try {
+    const info = await postService.revalidationInfo(id);
     await postService.deletePost(id, guard.user.id);
-    revalidate();
+    revalidate(info?.slug, info?.categorySlugs, info?.tagSlugs);
     return { ok: true };
   } catch (error) {
     return toError(error, "Failed to delete post.");

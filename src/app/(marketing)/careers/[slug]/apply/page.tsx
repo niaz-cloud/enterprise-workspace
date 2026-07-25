@@ -26,8 +26,8 @@ export default async function ApplyPage({
   if (!job) notFound();
 
   return (
-    <section className="bg-section py-16">
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+    <section className="bg-section py-14">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         <Link
           href={`/careers/${job.slug}`}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"

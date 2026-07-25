@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!tag) return {};
 
   const title = `#${tag.name} — Knowledge Center`;
-  const description = `Articles tagged “${tag.name}” from the Nexora Tech engineering team.`;
+  const description = `Articles tagged “${tag.name}” from the Midvoy engineering team.`;
   const canonical = `/blog/tag/${tag.slug}`;
 
   return {
@@ -59,7 +59,7 @@ export default async function BlogTagPage({
   const makeHref = (p: number) => (p > 1 ? `/blog/tag/${slug}?page=${p}` : `/blog/tag/${slug}`);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

@@ -110,8 +110,8 @@ export function OpenPositions({ jobs }: { jobs: PublicJobSummary[] }) {
   }, [jobs, search, department, workMode, experience, employment]);
 
   return (
-    <section id="open-positions" className="scroll-mt-20 border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="open-positions" className="scroll-mt-20 border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Current Open Positions" title="Find where you'd fit" />
 
         <div className="mx-auto mt-12 max-w-3xl rounded-xl border border-border bg-card p-5 sm:p-6">
@@ -162,7 +162,7 @@ export function OpenPositions({ jobs }: { jobs: PublicJobSummary[] }) {
         </div>
 
         {filtered.length === 0 && (
-          <div className="mt-6 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+          <div className="mt-6 rounded-xl border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
             {jobs.length === 0
               ? "No open positions right now — check back soon."
               : "No positions match those filters right now."}

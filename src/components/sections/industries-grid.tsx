@@ -4,8 +4,8 @@ import { industries } from "@/lib/industries-data";
 
 export function IndustriesGrid() {
   return (
-    <section id="industries-grid" className="scroll-mt-20 bg-background py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="industries-grid" className="scroll-mt-20 bg-background py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Industries We Serve"
           title="Twenty industries, one delivery standard"

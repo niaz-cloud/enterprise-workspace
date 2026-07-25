@@ -37,7 +37,7 @@ export function AdminShell({
           <AdminNavList />
         </div>
         <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
-          Nexora Admin
+          Midvoy Admin
         </div>
       </aside>
 

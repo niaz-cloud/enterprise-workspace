@@ -78,7 +78,7 @@ export const clientRepository = {
   async forUser(userId: string) {
     const user = await db.user.findUnique({
       where: { id: userId },
-      select: { client: { select: { id: true, companyName: true, logoUrl: true } } },
+      select: { client: { select: { id: true, companyName: true, logoUrl: true, status: true } } },
     });
     return user?.client ?? null;
   },

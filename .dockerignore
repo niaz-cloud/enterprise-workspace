@@ -1,0 +1,53 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Env files — never bake secrets into a layer. Examples are safe (no real
+# values) and harmless to include, but nothing else belongs in the image.
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Dependencies / build output (regenerated inside the image)
+node_modules
+.next
+out
+coverage
+
+# Prisma client is regenerated in-image via `prisma generate` — never copy a
+# host-OS-built copy in (native/platform-specific artifacts, staleness risk).
+src/generated/prisma
+
+# Local/dev-only data — must never end up in a built image.
+uploads
+backups
+*.sql
+*.sql.gz
+*.dump
+*.log
+npm-debug.log*
+
+# Tooling / editor / OS cruft
+.claude
+.vscode
+.idea
+*.swp
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Tests and docs — not needed at runtime, keep image + build context small.
+tests
+docs
+*.md
+!README.md
+
+# Docker/compose files themselves don't need to be in the build context
+Dockerfile
+Dockerfile.*
+.dockerignore
+docker-compose.yml
+compose.production.yml
+Caddyfile

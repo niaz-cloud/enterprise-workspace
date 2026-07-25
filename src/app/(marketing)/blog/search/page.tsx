@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search the Nexora Tech Knowledge Center by title, topic, category, tag, or author.",
+  description: "Search the Midvoy Knowledge Center by title, topic, category, tag, or author.",
   // Search-result URLs shouldn't be indexed, but crawlers may follow links out.
   robots: { index: false, follow: true },
 };
@@ -34,7 +34,7 @@ export default async function BlogSearchPage({
     `/blog/search?q=${encodeURIComponent(query)}${p > 1 ? `&page=${p}` : ""}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

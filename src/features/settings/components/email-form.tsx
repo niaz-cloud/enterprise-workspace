@@ -20,8 +20,8 @@ export function EmailForm({ settings }: { settings: SettingsView }) {
   return (
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField label="Sender name" value={values.emailSenderName} onChange={(v) => setField("emailSenderName", v)} placeholder="Nexora Tech" />
-        <TextField label="Sender email" type="email" value={values.emailSenderAddress} onChange={(v) => setField("emailSenderAddress", v)} error={fieldErrors.emailSenderAddress} placeholder="hello@nexoratech.com" />
+        <TextField label="Sender name" value={values.emailSenderName} onChange={(v) => setField("emailSenderName", v)} placeholder="Midvoy" />
+        <TextField label="Sender email" type="email" value={values.emailSenderAddress} onChange={(v) => setField("emailSenderAddress", v)} error={fieldErrors.emailSenderAddress} placeholder="hello@midvoy.com" />
         <TextField label="Reply-to address" type="email" value={values.emailReplyTo} onChange={(v) => setField("emailReplyTo", v)} error={fieldErrors.emailReplyTo} />
       </div>
       <SubmitBar dirty={dirty} pending={pending} />

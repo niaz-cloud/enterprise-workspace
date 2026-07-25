@@ -37,7 +37,7 @@ export default async function AdminCmsPagesPage({
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">
             Pages
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">

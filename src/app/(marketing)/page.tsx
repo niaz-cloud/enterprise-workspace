@@ -5,6 +5,8 @@ import { Hero } from "@/components/sections/hero";
 import { Stats } from "@/components/sections/stats";
 import { TechStack } from "@/components/sections/tech-stack";
 import { CtaBand } from "@/components/sections/cta-band";
+import { FeaturedCaseStudy } from "@/components/sections/featured-case-study";
+import { DeliverySystem } from "@/components/sections/delivery-system";
 import { pageService } from "@/features/cms/services/page-service";
 import { SectionRenderer } from "@/features/cms/components/section-renderer";
 import { buildPageMetadata } from "@/features/cms/lib/metadata";
@@ -33,8 +35,10 @@ function HomeFallback({ posts, homepageClients }: { posts: PublicPostSummary[]; 
     <>
       <Hero />
       <TrustedByClients clients={homepageClients} />
+      <FeaturedCaseStudy />
       <Stats />
       <TechStack />
+      <DeliverySystem />
       <LatestArticles posts={posts} />
       <CtaBand />
     </>
@@ -62,13 +66,28 @@ export default async function Home() {
           if (section.type === "LOGO_MARQUEE") return null;
           return (
             <Fragment key={section.id}>
-              {i === ctaIndex && <LatestArticles posts={posts} />}
+              {i === ctaIndex && (
+                <>
+                  <DeliverySystem />
+                  <LatestArticles posts={posts} />
+                </>
+              )}
               <SectionRenderer section={section} />
-              {section.type === "HERO" && <TrustedByClients clients={homepageClients} />}
+              {section.type === "HERO" && (
+                <>
+                  <TrustedByClients clients={homepageClients} />
+                  <FeaturedCaseStudy />
+                </>
+              )}
             </Fragment>
           );
         })}
-        {ctaIndex === -1 && <LatestArticles posts={posts} />}
+        {ctaIndex === -1 && (
+          <>
+            <DeliverySystem />
+            <LatestArticles posts={posts} />
+          </>
+        )}
       </>
     );
   }

@@ -12,21 +12,22 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-section py-20 text-foreground sm:py-24">
+    <section className="relative overflow-hidden border-b border-border bg-section py-20 text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div
-        className="pointer-events-none absolute -top-24 left-1/3 size-[28rem] rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/3 size-[26rem] rounded-full opacity-[0.06] blur-3xl"
         style={{
           background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
+      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium uppercase tracking-[0.15em] text-foreground/75">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="mt-5 text-balance text-h1 font-bold tracking-tight">
           {title}
         </h1>
         {description && (

@@ -18,8 +18,8 @@ export function Faq({
   items: readonly FaqItem[];
 }) {
   return (
-    <section className="border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+    <section className="border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={eyebrow} title={title} />
 
         <Accordion className="mt-12">

@@ -78,8 +78,8 @@ export default function TechnologiesPage() {
         description="We choose technologies for scale, reliability and long-term maintainability — not hype. Here is the modern toolkit our teams use across every engagement."
       />
 
-      <section className="bg-background py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="bg-background py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our Stack"
             title="Proven tools across the full delivery lifecycle"

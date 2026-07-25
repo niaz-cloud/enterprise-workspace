@@ -25,7 +25,7 @@ export default async function BlogAuthorsPage() {
         <Link href="/admin/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" />Back to articles
         </Link>
-        <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-foreground">Authors</h1>
+        <h1 className="mt-4 font-heading text-admin-title font-semibold tracking-tight text-foreground">Authors</h1>
         <p className="mt-1 text-sm text-muted-foreground">Bylines shown on articles. Photos come from the Media Library.</p>
       </div>
       <AuthorsManager authors={authors} />

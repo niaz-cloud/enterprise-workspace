@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, useState } from "react";
-import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
+import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-type ToastVariant = "default" | "success" | "error";
+type ToastVariant = "default" | "success" | "warning" | "information" | "error";
 type ToastItem = { id: number; title: string; description?: string; variant: ToastVariant };
 
 type ToastContextValue = {
@@ -23,13 +23,18 @@ export function useToast(): ToastContextValue {
 const ICONS: Record<ToastVariant, typeof Info> = {
   default: Info,
   success: CheckCircle2,
+  warning: AlertTriangle,
+  information: Info,
   error: AlertCircle,
 };
 
+/** Every colour here reads from a semantic token — never a raw Tailwind hue. */
 const ACCENT: Record<ToastVariant, string> = {
-  default: "text-blue-500",
-  success: "text-emerald-500",
-  error: "text-red-500",
+  default: "text-muted-foreground",
+  success: "text-success",
+  warning: "text-warning",
+  information: "text-information",
+  error: "text-destructive",
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -69,7 +74,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <button
                 aria-label="Dismiss"
                 onClick={() => remove(t.id)}
-                className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                className="shrink-0 rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <X className="size-4" />
               </button>

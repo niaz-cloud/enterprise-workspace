@@ -6,10 +6,10 @@ import type { Block } from "@/features/blog/lib/blocks";
 import { str, strList, headingAnchor } from "@/features/blog/lib/content";
 
 const CALLOUT_STYLES: Record<string, { box: string; icon: typeof Info }> = {
-  info: { box: "border-primary/30 bg-primary/5", icon: Info },
-  tip: { box: "border-success/30 bg-success/5", icon: Lightbulb },
-  success: { box: "border-success/30 bg-success/5", icon: CheckCircle2 },
-  warning: { box: "border-[oklch(0.75_0.15_80)]/40 bg-[oklch(0.75_0.15_80)]/10", icon: AlertTriangle },
+  info: { box: "border-information/30 bg-information-surface", icon: Info },
+  tip: { box: "border-success/30 bg-success-surface", icon: Lightbulb },
+  success: { box: "border-success/30 bg-success-surface", icon: CheckCircle2 },
+  warning: { box: "border-warning/30 bg-warning-surface", icon: AlertTriangle },
 };
 
 function toEmbedUrl(url: string): string {
@@ -64,11 +64,11 @@ function BlockView({ block, index }: { block: Block; index: number }) {
     }
     case "code":
       return (
-        <div className="mt-6 overflow-hidden rounded-xl border border-border bg-[oklch(0.22_0.02_260)]">
+        <div className="mt-6 overflow-hidden rounded-xl border border-border bg-navy">
           {str(d, "language") && (
-            <div className="border-b border-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-white/50">{str(d, "language")}</div>
+            <div className="border-b border-navy-foreground/15 px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-navy-foreground/60">{str(d, "language")}</div>
           )}
-          <pre className="overflow-x-auto p-4 text-sm leading-relaxed"><code className="font-mono text-white/90">{str(d, "code")}</code></pre>
+          <pre className="overflow-x-auto p-4 text-sm leading-relaxed"><code className="font-mono text-navy-foreground/90">{str(d, "code")}</code></pre>
         </div>
       );
     case "image": {

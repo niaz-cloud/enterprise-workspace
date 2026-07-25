@@ -25,7 +25,7 @@ export async function sendLeadEmails(lead: Lead): Promise<void> {
   const [confirmation, notification] = await Promise.allSettled([
     sendEmail({
       to: lead.email,
-      subject: "We've received your inquiry — Nexora Tech",
+      subject: "We've received your inquiry — Midvoy",
       replyTo: adminEmail,
       react: (
         <LeadConfirmationEmail

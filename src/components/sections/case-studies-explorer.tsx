@@ -88,8 +88,8 @@ export function CaseStudiesExplorer() {
   }, [search, industry, country, engagement, technology]);
 
   return (
-    <section id="case-studies-grid" className="scroll-mt-20 bg-background py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="case-studies-grid" className="scroll-mt-20 bg-background py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -156,7 +156,7 @@ export function CaseStudiesExplorer() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="mt-6 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+          <div className="mt-6 rounded-xl border border-dashed border-border py-14 text-center text-sm text-muted-foreground">
             No case studies match those filters yet — try clearing one.
           </div>
         )}

@@ -8,10 +8,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-data-mono);
   --font-heading: var(--font-heading);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-surface: var(--success-surface);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-surface: var(--warning-surface);
+  --color-destructive-surface: var(--destructive-surface);
+  --color-information: var(--information);
+  --color-information-foreground: var(--information-foreground);
+  --color-information-surface: var(--information-surface);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-navy-elevated: var(--navy-elevated);
@@ -34,6 +42,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -46,99 +55,162 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.7);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.1);
+  --radius-2xl: calc(var(--radius) * 1.35);
+  --radius-3xl: calc(var(--radius) * 1.7);
+  --radius-4xl: calc(var(--radius) * 2.2);
+
+  /* Type scale — Atlantic Signal. Display is the only fluid step (the only
+     role with an explicit mobile/desktop split in spec); H1–H4 stay static
+     since no distinct mobile size was specified for them. */
+  --text-display: clamp(2.625rem, 2rem + 3vw, 4rem);
+  --text-display--line-height: 1.0625;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.125;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.2222;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3333;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4444;
+  --text-admin-title: 1.75rem;
+  --text-admin-title--line-height: 1.2143;
+  --text-lg-body: 1.125rem;
+  --text-lg-body--line-height: 1.6667;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.4286;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3333;
+  --text-data: 0.8125rem;
+  --text-data--line-height: 1.3846;
+  --text-kpi: 1.875rem;
+  --text-kpi--line-height: 1.2;
 }
 
-/* Enterprise palette — primary navy #0F172A, accent blue #2563EB.
-   Accent blue is reserved for buttons/links/hover/active-nav/highlights;
-   navy carries brand weight on dark sections, headers, and footers. */
+/* Atlantic Signal — deep ink navy for enterprise weight, cobalt for primary
+   interaction, teal as the distinctive secondary brand signal (systems /
+   delivery / collaboration), amber reserved for warning-or-emphasis only. */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #fbfcfe;
+  --foreground: #101828;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #101828;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #2563eb;
+  --popover-foreground: #101828;
+  --primary: #1d4ed8;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --success: #16a34a;
+  --secondary: #eaf0f8;
+  --secondary-foreground: #17233a;
+  --muted: #f1f4f8;
+  --muted-foreground: #526176;
+  --accent: #e4f3f1;
+  --accent-foreground: #0f5f5a;
+  --success: #15803d;
   --success-foreground: #ffffff;
-  --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #2563eb;
-  --chart-1: #2563eb;
-  --chart-2: #16a34a;
-  --chart-3: #0ea5e9;
-  --chart-4: #7c3aed;
-  --chart-5: #d97706;
+  --success-surface: color-mix(in oklch, var(--success) 10%, var(--background));
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-surface: color-mix(in oklch, var(--warning) 10%, var(--background));
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --destructive-surface: color-mix(in oklch, var(--destructive) 8%, var(--background));
+  --information: #0369a1;
+  --information-foreground: #ffffff;
+  --information-surface: color-mix(in oklch, var(--information) 10%, var(--background));
+  --border: #d7dfea;
+  --input: #c7d2e0;
+  --ring: #1d4ed8;
+  --chart-1: #1d4ed8;
+  --chart-2: #0f766e;
+  --chart-3: #b45309;
+  --chart-4: #6d28d9;
+  --chart-5: #be123c;
   --radius: 0.75rem;
-  --navy: #0f172a;
-  --navy-elevated: #1e293b;
+  --navy: #0b1830;
+  --navy-elevated: #14233d;
   --navy-foreground: #f8fafc;
-  --section: #f8fafc;
-  --brand-secondary: #1e3a8a;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #2563eb;
+  --section: #f3f6fa;
+  --brand-secondary: #0f766e;
+  --sidebar: #f7f9fc;
+  --sidebar-foreground: #17233a;
+  --sidebar-primary: #1d4ed8;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #2563eb;
+  --sidebar-accent: #e8eef7;
+  --sidebar-accent-foreground: #17233a;
+  --sidebar-border: #d7dfea;
+  --sidebar-ring: #1d4ed8;
 }
 
 .dark {
-  --background: #020617;
-  --foreground: #f8fafc;
-  --card: #0f172a;
-  --card-foreground: #f8fafc;
-  --popover: #0f172a;
-  --popover-foreground: #f8fafc;
-  --primary: #3b82f6;
-  --primary-foreground: #020617;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #cbd5e1;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
-  --success: #22c55e;
+  --background: #07111f;
+  --foreground: #f4f7fb;
+  --card: #0d1b2a;
+  --card-foreground: #f4f7fb;
+  --popover: #122235;
+  --popover-foreground: #f4f7fb;
+  --primary: #60a5fa;
+  --primary-foreground: #07111f;
+  --secondary: #16263a;
+  --secondary-foreground: #e7edf5;
+  --muted: #142338;
+  --muted-foreground: #a9b7c8;
+  --accent: #123a3a;
+  --accent-foreground: #99f6e4;
+  --success: #4ade80;
   --success-foreground: #052e16;
-  --destructive: #ef4444;
-  --border: color-mix(in oklch, #f8fafc 12%, transparent);
-  --input: color-mix(in oklch, #f8fafc 16%, transparent);
-  --ring: #3b82f6;
-  --chart-1: #3b82f6;
-  --chart-2: #22c55e;
-  --chart-3: #38bdf8;
-  --chart-4: #a78bfa;
-  --chart-5: #fbbf24;
-  --navy: #0f172a;
-  --navy-elevated: #1e293b;
+  --success-surface: color-mix(in oklch, var(--success) 14%, var(--background));
+  --warning: #fbbf24;
+  --warning-foreground: #422006;
+  --warning-surface: color-mix(in oklch, var(--warning) 14%, var(--background));
+  --destructive: #fb7185;
+  --destructive-foreground: #4c0519;
+  --destructive-surface: color-mix(in oklch, var(--destructive) 12%, var(--background));
+  --information: #38bdf8;
+  --information-foreground: #082f49;
+  --information-surface: color-mix(in oklch, var(--information) 14%, var(--background));
+  --border: #2a3a4f;
+  --input: #34465d;
+  --ring: #7db7ff;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #c4b5fd;
+  --chart-5: #fb7185;
+  --navy: #07111f;
+  --navy-elevated: #14233d;
   --navy-foreground: #f8fafc;
-  --section: #0b1220;
-  --brand-secondary: #1e3a8a;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #020617;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: color-mix(in oklch, #f8fafc 12%, transparent);
-  --sidebar-ring: #3b82f6;
+  --section: #0a1626;
+  --brand-secondary: #2dd4bf;
+  --sidebar: #0b1728;
+  --sidebar-foreground: #eaf0f7;
+  --sidebar-primary: #60a5fa;
+  --sidebar-primary-foreground: #07111f;
+  --sidebar-accent: #16263a;
+  --sidebar-accent-foreground: #eaf0f7;
+  --sidebar-border: #2a3a4f;
+  --sidebar-ring: #7db7ff;
+}
+
+:root {
+  /* Deliberate system-monospace stack — no mono webfont is loaded, so this
+     replaces the previously-undefined --font-geist-mono reference. */
+  --font-data-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas,
+    "Roboto Mono", monospace;
+
+  /* Motion presets — every transition/animation in the app should reference
+     one of these rather than inventing a one-off duration or curve. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 130ms;
+  --duration-hover: 180ms;
+  --duration-menu: 200ms;
+  --duration-reveal: 450ms;
+  --duration-hero: 700ms;
 }
 
 @layer base {
@@ -157,7 +229,25 @@
   h4,
   h5,
   h6 {
-    @apply font-heading;
+    @apply font-heading font-semibold;
+    text-wrap: balance;
+  }
+}
+
+/* Reduced motion: honoured globally for every CSS transition/animation.
+   JS-driven (Framer Motion) loops are handled per-component via
+   useReducedMotion() — this covers everything else in one place. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
 

@@ -46,7 +46,7 @@ export default async function AdminBlogPage({
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">Knowledge Center</h1>
+          <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">Knowledge Center</h1>
           <p className="mt-1 text-sm text-muted-foreground">Articles, technical blogs, and company news.</p>
         </div>
         <div className="flex gap-2">

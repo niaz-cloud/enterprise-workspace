@@ -55,6 +55,9 @@ export const postService = {
   listPublishedSlugs() {
     return postRepository.listPublishedSlugs();
   },
+  revalidationInfo(id: string) {
+    return postRepository.revalidationInfo(id);
+  },
   async listRelated(postId: string, take = 3) {
     const [cats, tags] = await Promise.all([
       postRepository.categoryIdsFor(postId),

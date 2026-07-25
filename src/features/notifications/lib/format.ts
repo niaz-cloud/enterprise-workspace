@@ -2,6 +2,7 @@ import type {
   NotificationType,
   NotificationPriority,
 } from "@/features/notifications/types";
+import { STATUS_TONE_CLASS, STATUS_TONE_DOT_CLASS } from "@/lib/status-tone";
 
 /** Compact relative time, e.g. "just now", "5m", "3h", "2d", or a date. */
 export function timeAgo(date: Date | string): string {
@@ -17,25 +18,25 @@ export function timeAgo(date: Date | string): string {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-/** Tailwind classes for the small dot/accent by notification type. */
+/** Semantic dot/accent by notification type — token-driven, no raw Tailwind hues. */
 export const TYPE_ACCENT: Record<NotificationType, string> = {
-  SUCCESS: "bg-emerald-500",
-  WARNING: "bg-amber-500",
-  ERROR: "bg-red-500",
-  INFO: "bg-blue-500",
+  SUCCESS: STATUS_TONE_DOT_CLASS.success,
+  WARNING: STATUS_TONE_DOT_CLASS.warning,
+  ERROR: STATUS_TONE_DOT_CLASS.destructive,
+  INFO: STATUS_TONE_DOT_CLASS.information,
 };
 
 export const TYPE_TEXT: Record<NotificationType, string> = {
-  SUCCESS: "text-emerald-600 dark:text-emerald-400",
-  WARNING: "text-amber-600 dark:text-amber-400",
-  ERROR: "text-red-600 dark:text-red-400",
-  INFO: "text-blue-600 dark:text-blue-400",
+  SUCCESS: "text-success",
+  WARNING: "text-warning",
+  ERROR: "text-destructive",
+  INFO: "text-information",
 };
 
 /** Badge classes for priority. */
 export const PRIORITY_BADGE: Record<NotificationPriority, string> = {
-  LOW: "bg-muted text-muted-foreground",
-  MEDIUM: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  HIGH: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  CRITICAL: "bg-red-500/10 text-red-600 dark:text-red-400",
+  LOW: STATUS_TONE_CLASS.neutral,
+  MEDIUM: STATUS_TONE_CLASS.information,
+  HIGH: STATUS_TONE_CLASS.warning,
+  CRITICAL: STATUS_TONE_CLASS.destructive,
 };

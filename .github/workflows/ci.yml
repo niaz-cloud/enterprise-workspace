@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only, no repository secrets used anywhere in this workflow — safe to
+# run on pull_request (including from forks) since there's nothing to leak.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Ephemeral CI-only database — never a real credential, never reachable
+  # outside this job. A handful of marketing pages use generateStaticParams,
+  # so `next build` needs a real, migrated Postgres to collect page data from.
+  DATABASE_URL: postgresql://ci:ci_password@localhost:5432/ci_db
+  AUTH_SECRET: ci-placeholder-secret-not-a-real-value-32-chars-min
+  NEXTAUTH_URL: http://localhost:3000
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply migrations to the CI database
+        run: npx prisma migrate deploy
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Test
+        run: npm run test:ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate Prisma schema
+        run: npx prisma validate
+
+      - name: Production dependency vulnerability gate
+        run: npm audit --omit=dev
+
+      - name: Build app image (runner target)
+        run: |
+          docker build --network=host \
+            --build-arg DATABASE_URL="$DATABASE_URL" \
+            --target runner \
+            -t ci-app:${{ github.sha }} .
+
+      - name: Build migrator image (migrator target)
+        run: |
+          docker build --network=host \
+            --build-arg DATABASE_URL="$DATABASE_URL" \
+            --target migrator \
+            -t ci-migrator:${{ github.sha }} .
+
+      - name: Validate dev docker-compose.yml
+        run: docker compose config --quiet
+
+      - name: Validate compose.production.yml
+        run: |
+          POSTGRES_USER=ci POSTGRES_PASSWORD=ci_password POSTGRES_DB=ci_db \
+          DATABASE_URL=postgresql://ci:ci_password@postgres:5432/ci_db \
+          AUTH_SECRET="$AUTH_SECRET" \
+          NEXTAUTH_URL=https://ci.example.com \
+          CLOUDINARY_CLOUD_NAME=ci CLOUDINARY_API_KEY=ci CLOUDINARY_API_SECRET=ci \
+          DOMAIN=ci.example.com \
+          docker compose --env-file /dev/null -f compose.production.yml config --quiet

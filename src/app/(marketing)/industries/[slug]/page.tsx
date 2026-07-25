@@ -23,6 +23,7 @@ import { industries, getIndustry } from "@/lib/industries-data";
 import { getCaseStudy } from "@/lib/case-studies-data";
 import { services } from "@/lib/services-data";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -96,15 +97,15 @@ export default async function IndustryDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-section py-16 text-foreground">
+      <section className="relative overflow-hidden border-b border-border bg-section py-14 text-foreground">
         <div className="pointer-events-none absolute inset-0 bg-grid" />
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
           <nav className="text-xs text-muted-foreground">
@@ -168,7 +169,7 @@ export default async function IndustryDetailPage({
 
       {/* Solutions we build */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Software Solutions We Build"
             title={`What we typically build for ${industry.name}`}
@@ -191,7 +192,7 @@ export default async function IndustryDetailPage({
 
       {/* Recommended tech + architecture */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Recommended Technologies" title="Our default stack for this sector" />
           <div className="mt-10 flex flex-wrap justify-center gap-2.5">
             {industry.recommendedTech.map((tech) => (
@@ -210,7 +211,7 @@ export default async function IndustryDetailPage({
 
       {/* Integration, compliance, security */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <div className="rounded-xl border border-border bg-card p-6">
               <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -255,7 +256,7 @@ export default async function IndustryDetailPage({
 
       {/* Success metrics */}
       <section className="border-t border-border bg-section py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Success Metrics"
             title="Representative outcomes from this sector"
@@ -278,7 +279,7 @@ export default async function IndustryDetailPage({
 
       {/* Testimonial */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <TestimonialCard testimonial={industry.testimonial} />
         </div>
       </section>
@@ -286,7 +287,7 @@ export default async function IndustryDetailPage({
       {/* Case study */}
       {relatedCaseStudy && (
         <section className="border-t border-border bg-section py-20">
-          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Case Study" title={`${industry.name} in practice`} />
             <div className="mt-10">
               <CaseStudyCard caseStudy={relatedCaseStudy} />
@@ -297,7 +298,7 @@ export default async function IndustryDetailPage({
 
       {/* Related services */}
       <section className="bg-background py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Related Services" title="How we'd typically engage" />
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {relatedServices.map((service) => (

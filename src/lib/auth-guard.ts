@@ -1,4 +1,7 @@
+import { cache } from "react";
+
 import { auth } from "@/auth";
+import { db } from "@/lib/db";
 import { hasPermission, type Permission } from "@/lib/permissions";
 
 export type SessionUser = {
@@ -8,12 +11,20 @@ export type SessionUser = {
   role: string;
 };
 
-/** Returns the current session user, or null if not authenticated. */
-export async function getCurrentUser(): Promise<SessionUser | null> {
+/**
+ * Returns the current database-backed user for the authenticated session.
+ * JWTs identify the user, while mutable profile and role fields come from the
+ * database so admin UI never displays stale names after an account update.
+ */
+export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const session = await auth();
-  if (!session?.user) return null;
-  return session.user as SessionUser;
-}
+  if (!session?.user?.id) return null;
+
+  return db.user.findUnique({
+    where: { id: session.user.id, isActive: true },
+    select: { id: true, name: true, email: true, role: true },
+  });
+});
 
 /**
  * Server-side authorization check for a given permission. Route protection

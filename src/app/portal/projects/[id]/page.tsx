@@ -10,7 +10,10 @@ import { ProjectStatusBadge, ProgressBar } from "@/features/projects/components/
 import { MEMBER_ROLE_LABEL, MILESTONE_STATUS_LABEL } from "@/features/projects/lib/constants";
 
 const fmt = (d: Date | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "—");
-const DOT: Record<string, string> = { PENDING: "bg-muted-foreground/40", IN_PROGRESS: "bg-amber-500", COMPLETED: "bg-emerald-500" };
+const DOT: Record<string, string> = { PENDING: "bg-muted-foreground/40", IN_PROGRESS: "bg-warning", COMPLETED: "bg-success" };
+// Paired foreground per dot colour — avoids a hardcoded white flag icon
+// losing contrast against the brighter dark-mode warning/success tones.
+const DOT_FOREGROUND: Record<string, string> = { PENDING: "text-background", IN_PROGRESS: "text-warning-foreground", COMPLETED: "text-success-foreground" };
 
 export default async function PortalProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
@@ -28,7 +31,7 @@ export default async function PortalProjectPage({ params }: { params: Promise<{ 
       </Link>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">{project.name}</h1>
+        <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">{project.name}</h1>
         <ProjectStatusBadge status={project.status} />
       </div>
       <div className="max-w-sm"><ProgressBar value={project.progress} /></div>
@@ -54,7 +57,7 @@ export default async function PortalProjectPage({ params }: { params: Promise<{ 
                 {project.milestones.map((m) => (
                   <li key={m.id} className="relative">
                     <span className={cn("absolute -left-[27px] top-1 flex size-4 items-center justify-center rounded-full ring-4 ring-background", DOT[m.status])}>
-                      <Flag className="size-2.5 text-white" />
+                      <Flag className={cn("size-2.5", DOT_FOREGROUND[m.status])} />
                     </span>
                     <p className="text-sm font-medium text-foreground">{m.title}</p>
                     <p className="text-xs text-muted-foreground">{fmt(m.dueDate)} · {MILESTONE_STATUS_LABEL[m.status]}</p>

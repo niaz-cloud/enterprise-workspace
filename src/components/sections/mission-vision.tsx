@@ -18,7 +18,7 @@ const cards = [
 
 export function MissionVision() {
   return (
-    <section className="bg-background py-24">
+    <section className="bg-background py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:px-8">
         {cards.map((card, i) => (
           <motion.div

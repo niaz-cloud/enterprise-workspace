@@ -8,8 +8,8 @@ import { businessMetrics } from "@/lib/case-studies-data";
 
 export function BusinessMetrics() {
   return (
-    <section className="border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Business Metrics"
           title="The outcomes our engineering decisions are judged on"

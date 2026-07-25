@@ -7,8 +7,8 @@ import { employeeBenefits } from "@/lib/careers-data";
 
 export function EmployeeBenefits() {
   return (
-    <section className="bg-background py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Employee Benefits" title="What's included, beyond salary" />
 
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">

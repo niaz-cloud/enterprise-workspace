@@ -1,4 +1,5 @@
 import type { LeadStatus } from "@/generated/prisma/client";
+import { STATUS_TONE_CLASS } from "@/lib/status-tone";
 
 /**
  * Client-safe lead status literals mirroring the Prisma `LeadStatus` enum.
@@ -38,16 +39,19 @@ export const LEAD_STATUS_LABELS: Record<LeadStatusValue, string> = {
   LOST: "Lost",
 };
 
-/** Tailwind badge styles per status (plus an Archived pseudo-state). */
+/**
+ * Pipeline-stage colour, by meaning rather than one-hue-per-stage — see the
+ * matching comment in features/careers/lib/constants.ts for the rationale.
+ */
 export const LEAD_STATUS_STYLES: Record<LeadStatusValue | "ARCHIVED", string> = {
-  NEW: "bg-primary/10 text-primary",
-  CONTACTED: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  MEETING_SCHEDULED: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-  PROPOSAL_SENT: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  NEGOTIATION: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-  WON: "bg-success/10 text-success",
-  LOST: "bg-destructive/10 text-destructive",
-  ARCHIVED: "bg-muted text-muted-foreground",
+  NEW: STATUS_TONE_CLASS.brand,
+  CONTACTED: STATUS_TONE_CLASS.information,
+  MEETING_SCHEDULED: STATUS_TONE_CLASS.information,
+  PROPOSAL_SENT: STATUS_TONE_CLASS.warning,
+  NEGOTIATION: STATUS_TONE_CLASS.warning,
+  WON: STATUS_TONE_CLASS.success,
+  LOST: STATUS_TONE_CLASS.destructive,
+  ARCHIVED: STATUS_TONE_CLASS.neutral,
 };
 
 export function leadStatusLabel(status: string): string {

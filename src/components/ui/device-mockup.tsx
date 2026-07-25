@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { MarkGlyph } from "@/components/layout/logo";
 
 type Variant = "browser" | "mobile" | "dashboard";
 
@@ -31,10 +32,9 @@ export function DeviceMockup({
         )}
       >
         {variant !== "mobile" && (
-          <div className="flex items-center gap-1.5 border-b border-border px-3 py-2.5">
-            <span className="size-2 rounded-full bg-destructive/50" />
-            <span className="size-2 rounded-full bg-[oklch(0.75_0.15_80)]" />
-            <span className="size-2 rounded-full bg-success/60" />
+          <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+            <MarkGlyph className="size-3.5 text-muted-foreground/50" />
+            <span className="h-1.5 flex-1 max-w-40 rounded-full bg-foreground/[0.06]" />
           </div>
         )}
         <div className="flex h-full flex-col gap-2 p-3">
