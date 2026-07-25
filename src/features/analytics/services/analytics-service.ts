@@ -140,4 +140,78 @@ export const analyticsService = {
     ]);
     return { byModule, daily, peakHours, recent };
   },
+
+  /* --------------------------------------------------------------------
+   * Compact landing-page data. Deliberately separate from the section
+   * methods above: each one below feeds exactly one zone of the redesigned
+   * /admin dashboard and is called independently (so each zone's Suspense
+   * boundary can stream on its own), and none of them touch the expensive
+   * row-scanning aggregations (mostViewedPosts, activityPeakHours, etc.) —
+   * those stay behind on the per-module detail pages.
+   * ------------------------------------------------------------------ */
+
+  /** Zone 1 — KPI strip. */
+  async landingKpis(range: DateRange) {
+    const prev = previousRange(range);
+    const [counts, leadsCur, leadsPrev, notifTotals, openApplications] = await Promise.all([
+      repo.overviewCounts(),
+      repo.countLeadsInRange(range),
+      repo.countLeadsInRange(prev),
+      repo.notificationTotals(),
+      repo.openApplications(),
+    ]);
+    const kpis: Record<string, Kpi> = {
+      newLeads: { value: leadsCur, ...computeTrend(leadsCur, leadsPrev) },
+      openApplications: { value: openApplications, ...flat },
+      publishedPosts: { value: counts.blogPosts, ...flat },
+      storageBytes: { value: counts.storageBytes, ...flat },
+      unreadNotifications: { value: notifTotals.unread, ...flat },
+    };
+    return { kpis };
+  },
+
+  /** Zone 2 — primary trend chart + recent activity feed. */
+  async landingTrend(range: DateRange) {
+    const [leadGrowth, recent] = await Promise.all([repo.leadGrowth(range), repo.recentEvents()]);
+    return { leadGrowth, recent };
+  },
+
+  /** Zone 3 — per-module summary numbers (CRM/ATS/CMS/Media/Users/Notifications). */
+  async landingModules(range: DateRange) {
+    const [
+      newLeads,
+      conversion,
+      unassignedLeads,
+      openJobs,
+      newApplications,
+      interviewsUpcoming,
+      cmsStatus,
+      mediaTotals,
+      userTotals,
+      notifTotals,
+    ] = await Promise.all([
+      repo.countLeadsInRange(range),
+      repo.leadConversion(),
+      repo.unassignedLeads(),
+      repo.openJobs(),
+      repo.countApplicationsInRange(range),
+      repo.interviewsUpcoming(),
+      repo.cmsStatusCounts(),
+      repo.mediaTotals(),
+      repo.userTotals(),
+      repo.notificationTotals(),
+    ]);
+    return {
+      newLeads,
+      conversion,
+      unassignedLeads,
+      openJobs,
+      newApplications,
+      interviewsUpcoming,
+      cmsStatus,
+      mediaTotals,
+      userTotals,
+      notifTotals,
+    };
+  },
 };

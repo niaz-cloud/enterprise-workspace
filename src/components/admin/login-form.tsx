@@ -58,7 +58,7 @@ export function LoginForm() {
           id="email"
           type="email"
           autoComplete="email"
-          placeholder="admin@nexoratech.com"
+          placeholder="admin@midvoy.com"
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "email-error" : undefined}
           disabled={isPending}

@@ -1,0 +1,112 @@
+name: Deploy to production
+
+# Manual only — this workflow never runs on a push or PR. Combined with the
+# `production` GitHub Environment below (configure required reviewers on it
+# in repo Settings → Environments), triggering this requires both an
+# explicit human action AND environment approval.
+#
+# Stays NON-OPERATIONAL until the secrets/variables listed below are
+# supplied on the `production` environment: it will fail fast (SSH to an
+# empty host) rather than silently no-op or touch anything.
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Immutable image tag to deploy (e.g. a git SHA tag or vX.Y.Z — never 'latest')"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  # Serialize deploys — never run two at once against the same VPS.
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Guard against redeploying "latest"
+        run: |
+          if [ "${{ inputs.image_tag }}" = "latest" ]; then
+            echo "::error::Refusing to deploy the floating 'latest' tag — pass an immutable sha/version tag." >&2
+            exit 1
+          fi
+
+      # Required secrets on the `production` GitHub Environment:
+      #   VPS_HOST             - SSH host/IP of the Ubuntu VPS
+      #   VPS_SSH_USER          - SSH user (non-root, with docker group membership)
+      #   VPS_SSH_KEY           - Private key for that user (ed25519 recommended)
+      #   VPS_SSH_PORT          - SSH port (optional, defaults to 22)
+      #   DEPLOY_PATH           - Absolute path on the VPS holding
+      #                           compose.production.yml, Caddyfile, scripts/,
+      #                           and .env (created during initial setup —
+      #                           see docs/deployment.md)
+      #   PRODUCTION_DOMAIN     - Public HTTPS domain, for the smoke test
+      - name: Deploy over SSH (migrate → app → caddy, with automatic rollback)
+        uses: appleboy/ssh-action@v1
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          PRODUCTION_DOMAIN: ${{ secrets.PRODUCTION_DOMAIN }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_SSH_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          envs: IMAGE_TAG,DEPLOY_PATH,PRODUCTION_DOMAIN
+          script_stop: false
+          script: |
+            set -euo pipefail
+            cd "${DEPLOY_PATH:?DEPLOY_PATH secret is required}"
+            set -a; source .env; set +a
+
+            NEW_TAG="${IMAGE_TAG}"
+            PREV_TAG="$(cat .current_tag 2>/dev/null || echo "")"
+            echo "Deploying tag ${NEW_TAG} (previous: ${PREV_TAG:-none})"
+
+            echo "== Pre-deploy backup =="
+            ./scripts/db-backup.sh compose.production.yml
+
+            echo "== Pull images =="
+            IMAGE_TAG="$NEW_TAG" docker compose -f compose.production.yml pull migrate app
+
+            echo "== Run migrations (forward-only; rollback below never reverts schema — restore from the backup above if a migration itself is the problem) =="
+            IMAGE_TAG="$NEW_TAG" docker compose -f compose.production.yml up -d migrate
+            docker compose -f compose.production.yml wait migrate
+
+            echo "== Deploy app + caddy =="
+            IMAGE_TAG="$NEW_TAG" docker compose -f compose.production.yml up -d app caddy
+
+            echo "== Wait for readiness =="
+            READY=false
+            for i in $(seq 1 30); do
+              if docker compose -f compose.production.yml exec -T app \
+                   node -e "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then
+                READY=true
+                break
+              fi
+              sleep 5
+            done
+
+            SMOKE_OK=false
+            if [ "$READY" = true ] && curl -fsS "https://${PRODUCTION_DOMAIN:?PRODUCTION_DOMAIN secret is required}/api/health" >/dev/null; then
+              SMOKE_OK=true
+            fi
+
+            if [ "$SMOKE_OK" = true ]; then
+              echo "== Deploy succeeded: ${NEW_TAG} =="
+              echo "$NEW_TAG" > .current_tag
+            else
+              echo "::error::Readiness/smoke check failed for ${NEW_TAG}." >&2
+              if [ -n "$PREV_TAG" ]; then
+                echo "== Rolling back app to ${PREV_TAG} (schema changes from this deploy are NOT reverted — restore the pre-deploy backup manually if needed) =="
+                IMAGE_TAG="$PREV_TAG" docker compose -f compose.production.yml up -d app caddy
+              else
+                echo "::error::No previous tag recorded — cannot auto-rollback. Investigate manually." >&2
+              fi
+              exit 1
+            fi

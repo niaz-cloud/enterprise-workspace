@@ -19,8 +19,8 @@ const cards = [
 
 export function BusinessInfo() {
   return (
-    <section className="bg-background py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Business Information" title="Practical details before you reach out" />
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -7,8 +7,8 @@ import { hiringProcess } from "@/lib/careers-data";
 
 export function HiringProcess() {
   return (
-    <section className="bg-background py-24">
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Hiring Process"
           title="What to expect, start to offer"

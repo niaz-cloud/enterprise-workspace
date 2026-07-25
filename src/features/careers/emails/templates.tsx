@@ -10,14 +10,14 @@ import {
   Hr,
 } from "@react-email/components";
 
-const main = { backgroundColor: "#f8fafc", fontFamily: "Inter, Arial, sans-serif", padding: "24px 0" };
-const container = { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #e2e8f0", maxWidth: "560px", margin: "0 auto", padding: "32px" };
-const h1 = { color: "#0f172a", fontSize: "20px", fontWeight: 600, margin: "0 0 8px" };
-const p = { color: "#334155", fontSize: "14px", lineHeight: "22px", margin: "0 0 12px" };
-const label = { color: "#64748b", fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" as const, margin: "0 0 4px" };
-const value = { color: "#0f172a", fontSize: "14px", lineHeight: "20px", margin: "0 0 10px" };
-const hr = { borderColor: "#e2e8f0", margin: "20px 0" };
-const footer = { color: "#94a3b8", fontSize: "12px", margin: "0" };
+const main = { backgroundColor: "#f3f6fa", fontFamily: "Inter, Arial, sans-serif", padding: "24px 0" };
+const container = { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #d7dfea", maxWidth: "560px", margin: "0 auto", padding: "32px" };
+const h1 = { color: "#101828", fontSize: "20px", fontWeight: 600, margin: "0 0 8px" };
+const p = { color: "#17233a", fontSize: "14px", lineHeight: "22px", margin: "0 0 12px" };
+const label = { color: "#526176", fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" as const, margin: "0 0 4px" };
+const value = { color: "#101828", fontSize: "14px", lineHeight: "20px", margin: "0 0 10px" };
+const hr = { borderColor: "#d7dfea", margin: "20px 0" };
+const footer = { color: "#8a96a8", fontSize: "12px", margin: "0" };
 
 function Shell({ preview, children }: { preview: string; children: React.ReactNode }) {
   return (
@@ -28,7 +28,7 @@ function Shell({ preview, children }: { preview: string; children: React.ReactNo
         <Container style={container}>
           {children}
           <Hr style={hr} />
-          <Text style={footer}>Nexora Technologies Ltd. · Talent Team</Text>
+          <Text style={footer}>Midvoy · Talent Team</Text>
         </Container>
       </Body>
     </Html>
@@ -47,8 +47,8 @@ export function ApplicationConfirmationEmail({
       <Heading style={h1}>Application received</Heading>
       <Text style={p}>Hi {firstName},</Text>
       <Text style={p}>
-        Thank you for applying for the <strong>{jobTitle}</strong> role at Nexora
-        Tech. We&apos;ve received your application and our talent team will review
+        Thank you for applying for the <strong>{jobTitle}</strong> role at Midvoy.
+        We&apos;ve received your application and our talent team will review
         it shortly. If your background is a good match, we&apos;ll be in touch to
         arrange the next steps.
       </Text>
@@ -132,7 +132,7 @@ export function OfferEmail({
       <Text style={p}>Hi {firstName},</Text>
       <Text style={p}>
         We&apos;re delighted to move forward with an offer for the{" "}
-        <strong>{jobTitle}</strong> role at Nexora Tech. A member of our team
+        <strong>{jobTitle}</strong> role at Midvoy. A member of our team
         will follow up with the formal offer details and next steps. Congratulations!
       </Text>
     </Shell>

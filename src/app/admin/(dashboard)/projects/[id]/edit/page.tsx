@@ -27,7 +27,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
         <Link href={`/admin/projects/${id}`} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" /> Back to project
         </Link>
-        <h1 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-foreground">Edit project</h1>
+        <h1 className="mt-3 font-heading text-admin-title font-semibold tracking-tight text-foreground">Edit project</h1>
       </div>
       <ProjectForm project={project} clients={clients} users={users} />
     </div>

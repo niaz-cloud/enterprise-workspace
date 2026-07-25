@@ -4,7 +4,7 @@ import { Resend } from "resend";
 import { logger } from "@/lib/logger";
 
 const apiKey = process.env.RESEND_API_KEY;
-const defaultFrom = process.env.EMAIL_FROM || "Nexora Tech <onboarding@resend.dev>";
+const defaultFrom = process.env.EMAIL_FROM || "Midvoy <onboarding@resend.dev>";
 
 // Instantiated only when a key is present, so local dev without a key never
 // crashes — sends are logged and skipped instead (see graceful degradation).

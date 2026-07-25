@@ -82,7 +82,7 @@ export function TimeTracker({
               </span>
               <span className="shrink-0 text-right">
                 <span className="font-medium text-foreground">{hours(e.minutes)}h</span>
-                {e.billable && <span className="ml-2 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400">Billable</span>}
+                {e.billable && <span className="ml-2 rounded bg-success-surface px-1.5 py-0.5 text-[10px] text-success">Billable</span>}
               </span>
             </li>
           ))}

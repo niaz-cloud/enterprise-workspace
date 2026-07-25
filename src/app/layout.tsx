@@ -4,6 +4,7 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 import { settingsService } from "@/features/settings/services/settings-service";
 
 const FALLBACK_KEYWORDS = [
@@ -78,13 +79,24 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// No real /logo.png asset exists (the visible logo is text-based), so the
+// field is omitted rather than pointing to a broken URL. Same reasoning for
+// sameAs — only include social profiles that are actually configured.
+const organizationSameAs = [
+  siteConfig.social.linkedin,
+  siteConfig.social.twitter,
+  siteConfig.social.github,
+  siteConfig.social.facebook,
+  siteConfig.social.instagram,
+  siteConfig.social.behance,
+].filter(Boolean);
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.legalName,
   alternateName: siteConfig.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.png`,
   description: siteConfig.description,
   email: siteConfig.email,
   telephone: siteConfig.phone,
@@ -93,11 +105,7 @@ const organizationJsonLd = {
     streetAddress: siteConfig.address,
     addressCountry: "BD",
   },
-  sameAs: [
-    siteConfig.social.linkedin,
-    siteConfig.social.twitter,
-    siteConfig.social.github,
-  ],
+  ...(organizationSameAs.length ? { sameAs: organizationSameAs } : {}),
 };
 
 export default function RootLayout({
@@ -114,7 +122,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationJsonLd) }}
         />
       </head>
       <body className="flex min-h-full flex-col antialiased">

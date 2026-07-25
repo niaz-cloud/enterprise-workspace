@@ -25,15 +25,15 @@ export type LeadNotificationProps = {
   adminUrl: string;
 };
 
-const main = { backgroundColor: "#f8fafc", fontFamily: "Inter, Arial, sans-serif", padding: "24px 0" };
-const container = { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #e2e8f0", maxWidth: "560px", margin: "0 auto", padding: "32px" };
-const h1 = { color: "#0f172a", fontSize: "20px", fontWeight: 600, margin: "0 0 4px" };
-const sub = { color: "#64748b", fontSize: "13px", margin: "0 0 16px" };
-const label = { color: "#64748b", fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" as const, margin: "0 0 4px" };
-const value = { color: "#0f172a", fontSize: "14px", lineHeight: "20px", margin: "0 0 12px" };
-const hr = { borderColor: "#e2e8f0", margin: "20px 0" };
-const button = { display: "inline-block", backgroundColor: "#2563eb", color: "#ffffff", fontSize: "14px", fontWeight: 600, textDecoration: "none", padding: "10px 20px", borderRadius: "8px" };
-const footer = { color: "#94a3b8", fontSize: "12px", margin: "16px 0 0" };
+const main = { backgroundColor: "#f3f6fa", fontFamily: "Inter, Arial, sans-serif", padding: "24px 0" };
+const container = { backgroundColor: "#ffffff", borderRadius: "12px", border: "1px solid #d7dfea", maxWidth: "560px", margin: "0 auto", padding: "32px" };
+const h1 = { color: "#101828", fontSize: "20px", fontWeight: 600, margin: "0 0 4px" };
+const sub = { color: "#526176", fontSize: "13px", margin: "0 0 16px" };
+const label = { color: "#526176", fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" as const, margin: "0 0 4px" };
+const value = { color: "#101828", fontSize: "14px", lineHeight: "20px", margin: "0 0 12px" };
+const hr = { borderColor: "#d7dfea", margin: "20px 0" };
+const button = { display: "inline-block", backgroundColor: "#1d4ed8", color: "#ffffff", fontSize: "14px", fontWeight: 600, textDecoration: "none", padding: "10px 20px", borderRadius: "8px" };
+const footer = { color: "#8a96a8", fontSize: "12px", margin: "16px 0 0" };
 
 function Field({ label: l, children }: { label: string; children: React.ReactNode }) {
   if (!children) return null;
@@ -74,7 +74,7 @@ export function LeadNotificationEmail(props: LeadNotificationProps) {
           <Link href={props.adminUrl} style={button}>
             Open in admin
           </Link>
-          <Text style={footer}>Nexora Tech · Lead Management</Text>
+          <Text style={footer}>Midvoy · Lead Management</Text>
         </Container>
       </Body>
     </Html>

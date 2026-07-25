@@ -8,9 +8,9 @@ import type { postService } from "@/features/blog/services/post-service";
 type DashboardData = Awaited<ReturnType<typeof postService.dashboard>>;
 
 const STATUS_STYLES: Record<string, string> = {
-  PUBLISHED: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  PUBLISHED: "bg-success-surface text-success",
   DRAFT: "bg-muted text-muted-foreground",
-  SCHEDULED: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  SCHEDULED: "bg-warning-surface text-warning",
   ARCHIVED: "bg-muted text-muted-foreground",
 };
 

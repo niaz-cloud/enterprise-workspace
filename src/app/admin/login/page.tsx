@@ -43,7 +43,7 @@ export default async function AdminLoginPage({
           </div>
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Nexora Tech · Admin Console
+          Midvoy · Admin Console
         </p>
       </div>
     </div>

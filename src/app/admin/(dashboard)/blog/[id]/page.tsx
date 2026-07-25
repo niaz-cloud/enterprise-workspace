@@ -37,7 +37,7 @@ export default async function EditBlogPostPage({ params }: { params: Promise<{ i
         <Link href="/admin/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" />Back to articles
         </Link>
-        <h1 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-foreground">{post.title}</h1>
+        <h1 className="mt-4 font-heading text-admin-title font-semibold tracking-tight text-foreground">{post.title}</h1>
       </div>
       <PostEditor post={post} authors={authors} categories={categories} tags={tags} canPublish={canPublish} />
     </div>

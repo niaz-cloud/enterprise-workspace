@@ -5,6 +5,7 @@ import type {
   WorkMode,
   InterviewType,
 } from "@/generated/prisma/client";
+import { STATUS_TONE_CLASS } from "@/lib/status-tone";
 
 /* -------------------------------------------------------------------------- */
 /*  Application status                                                          */
@@ -49,20 +50,26 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatusValue, string> =
   WITHDRAWN: "Withdrawn",
 };
 
+/**
+ * Pipeline-stage colour, by meaning rather than one-hue-per-stage: brand for
+ * "just arrived," information for "in progress," warning for "pending a
+ * decision — needs follow-up," success/destructive only for true terminal
+ * outcomes. Categorical hues (violet, sky, etc.) are reserved for charts.
+ */
 export const APPLICATION_STATUS_STYLES: Record<
   ApplicationStatusValue | "ARCHIVED",
   string
 > = {
-  APPLIED: "bg-primary/10 text-primary",
-  HR_SCREENING: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  TECHNICAL_TEST: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
-  INTERVIEW_SCHEDULED: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-  INTERVIEW_COMPLETED: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  OFFER_SENT: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-  HIRED: "bg-success/10 text-success",
-  REJECTED: "bg-destructive/10 text-destructive",
-  WITHDRAWN: "bg-muted text-muted-foreground",
-  ARCHIVED: "bg-muted text-muted-foreground",
+  APPLIED: STATUS_TONE_CLASS.brand,
+  HR_SCREENING: STATUS_TONE_CLASS.information,
+  TECHNICAL_TEST: STATUS_TONE_CLASS.information,
+  INTERVIEW_SCHEDULED: STATUS_TONE_CLASS.information,
+  INTERVIEW_COMPLETED: STATUS_TONE_CLASS.information,
+  OFFER_SENT: STATUS_TONE_CLASS.warning,
+  HIRED: STATUS_TONE_CLASS.success,
+  REJECTED: STATUS_TONE_CLASS.destructive,
+  WITHDRAWN: STATUS_TONE_CLASS.neutral,
+  ARCHIVED: STATUS_TONE_CLASS.neutral,
 };
 
 export function applicationStatusLabel(status: string): string {

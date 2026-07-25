@@ -22,6 +22,7 @@ import {
   labelEnum,
 } from "@/features/careers/lib/constants";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export async function generateMetadata({
   params,
@@ -83,10 +84,10 @@ export default async function JobDetailPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
 
-      <section className="border-b border-border bg-section py-16">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+      <section className="border-b border-border bg-section py-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
           <Link
             href="/careers#open-positions"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
@@ -117,7 +118,7 @@ export default async function JobDetailPage({
         </div>
       </section>
 
-      <section className="bg-background py-16">
+      <section className="bg-background py-14">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 px-6 lg:grid-cols-3 lg:px-8">
           <div className="space-y-8 lg:col-span-2">
             <div>

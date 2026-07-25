@@ -28,7 +28,7 @@ export default async function NotificationPreferencesPage() {
           <ArrowLeft className="size-3.5" />
           Back to notifications
         </Link>
-        <h1 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="mt-3 font-heading text-admin-title font-semibold tracking-tight text-foreground">
           Notification preferences
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">

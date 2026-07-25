@@ -15,7 +15,7 @@ export async function GET(_req: NextRequest, ctx: Ctx) {
   const key = path.map(decodeURIComponent).join("/");
 
   const media = await db.media.findFirst({
-    where: { cloudinaryId: key, provider: "local" },
+    where: { cloudinaryId: key, provider: "local", deletedAt: null },
     select: { mimeType: true, originalName: true },
   });
   if (!media) {

@@ -27,7 +27,7 @@ export function CtaBand({
     <section className="relative overflow-hidden border-t border-border bg-section py-20 text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.06] blur-3xl"
         style={{
           background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
         }}

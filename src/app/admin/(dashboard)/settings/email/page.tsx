@@ -27,7 +27,7 @@ export default async function EmailSettingsPage() {
         action={
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-              configured ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-muted text-muted-foreground"
+              configured ? "bg-success-surface text-success" : "bg-muted text-muted-foreground"
             }`}
           >
             {configured ? <CheckCircle2 className="size-3" /> : <Mail className="size-3" />}

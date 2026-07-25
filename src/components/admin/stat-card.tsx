@@ -23,7 +23,7 @@ export function StatCard({
           <Icon className="size-4.5" strokeWidth={1.75} />
         </span>
       </div>
-      <div className="mt-3 font-heading text-3xl font-semibold tracking-tight text-foreground">
+      <div className="mt-3 font-heading text-kpi font-bold tabular-nums tracking-tight text-foreground">
         {value}
       </div>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}

@@ -16,14 +16,22 @@ export const MEDIA_KINDS = {
 /** Max upload size (bytes). Cloudinary free tier caps ~10MB for raw; keep 25MB. */
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
-/** Allowed MIME types → default extension. Anything else is rejected. */
+/**
+ * Allowed MIME types → default extension. Anything else is rejected.
+ *
+ * image/svg+xml is deliberately NOT allowed: local-provider media is served
+ * inline (same-origin, Content-Disposition: inline) from
+ * /api/media/file/[...path], and an SVG can carry an embedded <script> —
+ * accepting SVG uploads there is a stored-XSS vector. Any already-stored SVG
+ * rows are still classified correctly by kindForMime below; this only blocks
+ * new uploads.
+ */
 export const ALLOWED_MIME_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/gif": "gif",
   "image/webp": "webp",
   "image/avif": "avif",
-  "image/svg+xml": "svg",
   "application/pdf": "pdf",
   "application/msword": "doc",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",

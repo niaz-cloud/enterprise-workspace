@@ -16,7 +16,7 @@ const stats = [
 export function Stats() {
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat, i) => (
             <motion.div

@@ -174,7 +174,7 @@ export const notificationTriggers = {
       type: "INFO",
       priority: "LOW",
       title: "New sign-in to your account",
-      body: "A new sign-in to your Nexora Tech admin account was detected.",
+      body: "A new sign-in to your Midvoy admin account was detected.",
       url: "/admin",
     });
   },

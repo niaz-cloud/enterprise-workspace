@@ -48,7 +48,7 @@ export default async function NotificationsPage({
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">Notifications</h1>
+          <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">Notifications</h1>
           <p className="mt-1 text-sm text-muted-foreground">Everything happening across your workspace.</p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -8,7 +8,7 @@ import type { Kpi } from "@/features/analytics/types";
 function TrendBadge({ kpi }: { kpi: Kpi }) {
   if (kpi.trendPct === null && kpi.direction === "up") {
     return (
-      <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+      <span className="inline-flex items-center gap-0.5 rounded-full bg-success-surface px-1.5 py-0.5 text-[11px] font-medium text-success">
         New
       </span>
     );
@@ -18,9 +18,9 @@ function TrendBadge({ kpi }: { kpi: Kpi }) {
   const Icon = kpi.direction === "up" ? ArrowUpRight : kpi.direction === "down" ? ArrowDownRight : Minus;
   const tone =
     kpi.direction === "up"
-      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      ? "bg-success-surface text-success"
       : kpi.direction === "down"
-        ? "bg-red-500/10 text-red-600 dark:text-red-400"
+        ? "bg-destructive-surface text-destructive"
         : "bg-muted text-muted-foreground";
 
   return (
@@ -58,7 +58,7 @@ export function KpiCard({
         </span>
       </div>
       <div className="mt-3 flex items-end justify-between gap-2">
-        <div className="font-heading text-3xl font-semibold tracking-tight text-foreground">
+        <div className="font-heading text-kpi font-bold tabular-nums tracking-tight text-foreground">
           <CountUp value={kpi.value} format={format} />
         </div>
         <TrendBadge kpi={kpi} />

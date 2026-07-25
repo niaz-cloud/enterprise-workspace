@@ -7,8 +7,8 @@ import { whyWorkWithUs } from "@/lib/careers-data";
 
 export function WhyWorkWithUs() {
   return (
-    <section className="bg-background py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Why Work With Us"
           title="What engineers get here that they don't get elsewhere"

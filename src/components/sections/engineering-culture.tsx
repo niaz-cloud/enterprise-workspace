@@ -7,7 +7,7 @@ import { engineeringCulture } from "@/lib/careers-data";
 
 export function EngineeringCulture() {
   return (
-    <section className="border-t border-border bg-section py-24">
+    <section className="border-t border-border bg-section py-20">
       <div className="mx-auto max-w-5xl px-6 text-center lg:px-8">
         <SectionHeading
           eyebrow="Engineering Culture"

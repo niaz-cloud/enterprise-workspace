@@ -34,7 +34,7 @@ export function SettingsSeoForm({ settings }: { settings: SettingsView }) {
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField label="Default title" value={values.seoDefaultTitle} onChange={(v) => setField("seoDefaultTitle", v)} error={fieldErrors.seoDefaultTitle} />
-        <TextField label="Title template" value={values.seoTitleTemplate} onChange={(v) => setField("seoTitleTemplate", v)} hint="Use %s for the page title, e.g. “%s | Nexora Tech”" />
+        <TextField label="Title template" value={values.seoTitleTemplate} onChange={(v) => setField("seoTitleTemplate", v)} hint="Use %s for the page title, e.g. “%s | Midvoy”" />
       </div>
       <TextAreaField label="Meta description" value={values.seoDescription} onChange={(v) => setField("seoDescription", v)} error={fieldErrors.seoDescription} rows={3} />
       <TagListField label="Default keywords" values={values.seoKeywords} onChange={(v) => setField("seoKeywords", v)} />

@@ -11,7 +11,7 @@ export function ContactHero() {
     <section className="relative overflow-hidden border-b border-border bg-section py-20 text-foreground sm:py-28">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div
-        className="pointer-events-none absolute -top-24 left-1/3 size-[28rem] rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/3 size-[28rem] rounded-full opacity-[0.06] blur-3xl"
         style={{
           background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
         }}

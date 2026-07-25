@@ -14,8 +14,8 @@ import { services } from "@/lib/services-data";
 
 export function ServicesList() {
   return (
-    <section className="bg-background py-24" id="services-list">
-      <div className="mx-auto max-w-4xl px-6 lg:px-8">
+    <section className="bg-background py-20" id="services-list">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
         <Accordion defaultValue={[services[0].slug]}>
           {services.map((service) => (
             <AccordionItem

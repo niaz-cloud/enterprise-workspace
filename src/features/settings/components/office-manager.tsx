@@ -145,7 +145,7 @@ export function OfficeManager({ offices }: { offices: OfficeView[] }) {
                   <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                     {office.name || office.city}
                     {office.isPrimary && (
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-warning-surface px-1.5 py-0.5 text-[11px] font-medium text-warning">
                         <Star className="size-3" /> Primary
                       </span>
                     )}

@@ -34,9 +34,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files — never commit real env; the example template IS committed
+# env files — never commit real env; the example templates ARE committed
 .env*
 !.env.example
+!.env.production.example
 
 # vercel
 .vercel
@@ -49,6 +50,9 @@ next-env.d.ts
 
 # local file uploads (dev storage fallback)
 /uploads
+
+# database backups (scripts/db-backup.sh) — never commit a data dump
+/backups
 
 # additional ignores (publish hardening)
 /dist/

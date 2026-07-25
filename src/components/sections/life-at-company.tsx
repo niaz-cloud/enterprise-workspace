@@ -26,10 +26,10 @@ const gallery: { icon: LucideIcon; label: string; tall?: boolean }[] = [
 
 export function LifeAtCompany() {
   return (
-    <section className="border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Life at Nexora Tech"
+          eyebrow="Life at Midvoy"
           title="A team that works hard and shows up for each other"
           description="A snapshot of what a working week actually looks like — illustrative today, replaced with real team photos as we grow this page."
         />

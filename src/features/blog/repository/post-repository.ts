@@ -387,6 +387,24 @@ export const postRepository = {
     return db.postTag.findMany({ where: { postId }, select: { tagId: true } });
   },
 
+  /** Slug + category/tag slugs needed to revalidate this post's public pages. */
+  async revalidationInfo(id: string): Promise<{ slug: string; categorySlugs: string[]; tagSlugs: string[] } | null> {
+    const post = await db.blogPost.findUnique({
+      where: { id },
+      select: {
+        slug: true,
+        categories: { select: { category: { select: { slug: true } } } },
+        tags: { select: { tag: { select: { slug: true } } } },
+      },
+    });
+    if (!post) return null;
+    return {
+      slug: post.slug,
+      categorySlugs: post.categories.map((c) => c.category.slug),
+      tagSlugs: post.tags.map((t) => t.tag.slug),
+    };
+  },
+
   /**
    * Public full-site search across title, excerpt, category name, tag name and
    * author name. (Block body text lives in a JSON column and is intentionally

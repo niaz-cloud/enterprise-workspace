@@ -16,7 +16,10 @@ import type { MilestoneView } from "@/features/projects/types";
 const selectClass = "h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground";
 const STATUSES = ["PENDING", "IN_PROGRESS", "COMPLETED"] as const;
 const dstr = (d: Date | null | undefined) => (d ? new Date(d).toISOString().slice(0, 10) : "");
-const DOT: Record<string, string> = { PENDING: "bg-muted-foreground/40", IN_PROGRESS: "bg-amber-500", COMPLETED: "bg-emerald-500" };
+const DOT: Record<string, string> = { PENDING: "bg-muted-foreground/40", IN_PROGRESS: "bg-warning", COMPLETED: "bg-success" };
+// Paired foreground per dot colour — avoids a hardcoded white flag icon
+// losing contrast against the brighter dark-mode warning/success tones.
+const DOT_FOREGROUND: Record<string, string> = { PENDING: "text-background", IN_PROGRESS: "text-warning-foreground", COMPLETED: "text-success-foreground" };
 
 export function MilestoneManager({ projectId, milestones, canManage }: { projectId: string; milestones: MilestoneView[]; canManage: boolean }) {
   const router = useRouter();
@@ -66,7 +69,7 @@ export function MilestoneManager({ projectId, milestones, canManage }: { project
           {milestones.map((m) => (
             <li key={m.id} className="relative">
               <span className={cn("absolute -left-[27px] top-1 flex size-4 items-center justify-center rounded-full ring-4 ring-background", DOT[m.status])}>
-                <Flag className="size-2.5 text-white" />
+                <Flag className={cn("size-2.5", DOT_FOREGROUND[m.status])} />
               </span>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card p-3">
                 <div>

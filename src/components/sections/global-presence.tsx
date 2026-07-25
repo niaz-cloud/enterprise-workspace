@@ -8,8 +8,8 @@ import { globalPresence } from "@/lib/about-data";
 
 export function GlobalPresence() {
   return (
-    <section className="border-t border-border bg-section py-24">
-      <div className="mx-auto max-w-5xl px-6 lg:px-8">
+    <section className="border-t border-border bg-section py-20">
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Global Presence"
           title="One delivery hub, built for clients across Europe"

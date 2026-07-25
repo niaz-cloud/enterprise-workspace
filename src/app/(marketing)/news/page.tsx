@@ -87,8 +87,8 @@ export default function NewsPage() {
         description="Company updates, product announcements, events and press — the latest from our team, all in one place."
       />
 
-      <section className="bg-background py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="bg-background py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Newsroom" title="Browse by category" />
           <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((card) => (
@@ -98,8 +98,8 @@ export default function NewsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-section py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-t border-border bg-section py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Latest" title="Recent highlights" align="left" />
           <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {featured.map((item) => (

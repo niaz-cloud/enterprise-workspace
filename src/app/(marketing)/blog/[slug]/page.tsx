@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Calendar, Mail } from "lucide-react";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa6";
 
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 import { postService } from "@/features/blog/services/post-service";
 import { blocksToToc } from "@/features/blog/lib/content";
 import { buildPostMetadata } from "@/features/blog/lib/metadata";
@@ -58,8 +59,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   };
 
   return (
-    <article className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+    <article className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
       <ViewTracker slug={post.slug} />
 
       <Breadcrumbs

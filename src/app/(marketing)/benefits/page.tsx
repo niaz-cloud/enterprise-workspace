@@ -12,6 +12,7 @@ import { Faq } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { learningTracks, benefitsTestimonials, benefitsFaq } from "@/lib/benefits-data";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Benefits & Perks",
@@ -38,7 +39,7 @@ export default function BenefitsPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }} />
 
       <div className="mx-auto max-w-7xl px-6 pt-6 lg:px-8">
         <Breadcrumbs
@@ -63,8 +64,8 @@ export default function BenefitsPage() {
       <LifeAtCompany />
 
       {/* Learning & Development */}
-      <section className="border-t border-border bg-section py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-t border-border bg-section py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Learning & Development"
             title="We invest in how you grow"
@@ -82,8 +83,8 @@ export default function BenefitsPage() {
       <HiringProcess />
 
       {/* Employee testimonials */}
-      <section className="border-t border-border bg-section py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="border-t border-border bg-section py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Testimonials" title="What our team says" />
           <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {benefitsTestimonials.map((testimonial) => (

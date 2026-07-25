@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
+import { safeJsonLd } from "@/lib/json-ld";
 
 export type Crumb = { label: string; href?: string };
 
@@ -26,7 +27,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
 
   return (
     <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <ol className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
         {items.map((item, i) => {
           const isLast = i === items.length - 1;

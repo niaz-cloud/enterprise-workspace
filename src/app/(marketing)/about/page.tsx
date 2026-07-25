@@ -11,16 +11,16 @@ import { CtaBand } from "@/components/sections/cta-band";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Nexora Tech is a Bangladesh-based software engineering partner built for European and international enterprises — senior talent, transparent delivery, long-term partnership.",
+    "Midvoy is a Bangladesh-based software engineering partner built for European and international enterprises — senior talent, transparent delivery, long-term partnership.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About Nexora Tech"
+        eyebrow="About Midvoy"
         title="An engineering partner, not a staffing vendor"
-        description="We started Nexora Tech to close the gap between offshore economics and enterprise-grade delivery — senior engineers, transparent process, and a working culture built around European expectations."
+        description="We started Midvoy to close the gap between offshore economics and enterprise-grade delivery — senior engineers, transparent process, and a working culture built around European expectations."
       />
       <MissionVision />
       <CoreValues />

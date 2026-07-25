@@ -39,7 +39,7 @@ export default async function ActivityPage({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">Activity timeline</h1>
+        <h1 className="font-heading text-admin-title font-semibold tracking-tight text-foreground">Activity timeline</h1>
         <p className="mt-1 text-sm text-muted-foreground">A unified audit trail across every module.</p>
       </div>
 

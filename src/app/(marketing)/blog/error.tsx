@@ -19,7 +19,7 @@ export default function BlogError({
   }, [error]);
 
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center px-6 py-24 text-center">
+    <div className="mx-auto flex max-w-md flex-col items-center px-6 py-20 text-center">
       <span className="flex size-14 items-center justify-center rounded-full bg-destructive/10">
         <AlertTriangle className="size-6 text-destructive" />
       </span>

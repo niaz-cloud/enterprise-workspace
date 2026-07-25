@@ -28,7 +28,7 @@ export const contactCards: ContactCard[] = [
   {
     icon: DollarSign,
     title: "Sales",
-    email: "sales@nexoratech.com",
+    email: "sales@midvoy.com",
     phone: siteConfig.phone,
     availability: "Mon–Fri, 9am–6pm (CET overlap)",
   },
@@ -42,21 +42,21 @@ export const contactCards: ContactCard[] = [
   {
     icon: LifeBuoy,
     title: "Support",
-    email: "support@nexoratech.com",
+    email: "support@midvoy.com",
     phone: siteConfig.phone,
     availability: "Mon–Fri, active-engagement clients",
   },
   {
     icon: Handshake,
     title: "Partnerships",
-    email: "partnerships@nexoratech.com",
+    email: "partnerships@midvoy.com",
     phone: siteConfig.phone,
     availability: "By appointment",
   },
   {
     icon: GraduationCap,
     title: "Careers",
-    email: "careers@nexoratech.com",
+    email: "careers@midvoy.com",
     phone: siteConfig.phone,
     availability: "Response within 3 business days",
   },

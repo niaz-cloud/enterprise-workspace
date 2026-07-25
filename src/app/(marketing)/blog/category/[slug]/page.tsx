@@ -63,7 +63,7 @@ export default async function BlogCategoryPage({
     p > 1 ? `/blog/category/${slug}?page=${p}` : `/blog/category/${slug}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-14">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

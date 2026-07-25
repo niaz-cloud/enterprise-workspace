@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { STATUS_TONE_CLASS } from "@/lib/status-tone";
 
 type JobLike = { isPublished: boolean; isClosed: boolean; isArchived: boolean };
 
@@ -18,12 +19,12 @@ export function JobStatusBadge({
   const label = jobStatusLabel(job);
   const style =
     label === "Published"
-      ? "bg-success/10 text-success"
+      ? STATUS_TONE_CLASS.success
       : label === "Draft"
-        ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+        ? STATUS_TONE_CLASS.warning
         : label === "Closed"
-          ? "bg-destructive/10 text-destructive"
-          : "bg-muted text-muted-foreground";
+          ? STATUS_TONE_CLASS.destructive
+          : STATUS_TONE_CLASS.neutral;
 
   return (
     <span

@@ -19,7 +19,7 @@ export function CaseStudiesHero() {
     <section className="relative overflow-hidden border-b border-border bg-section py-20 text-foreground sm:py-28">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div
-        className="pointer-events-none absolute -top-24 right-1/4 size-[30rem] rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-1/4 size-[30rem] rounded-full opacity-[0.06] blur-3xl"
         style={{
           background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)",
         }}
@@ -30,8 +30,9 @@ export function CaseStudiesHero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium uppercase tracking-[0.15em] text-foreground/75"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary"
         >
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
           Case Studies
         </motion.span>
 

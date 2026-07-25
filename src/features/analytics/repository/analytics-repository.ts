@@ -173,6 +173,13 @@ export const analyticsRepository = {
     return { total, won, lost, rate };
   },
 
+  /** Open-pipeline leads with no owner — a landing-page decision signal, not a chart input. */
+  unassignedLeads(): Promise<number> {
+    return db.lead.count({
+      where: { assignedUserId: null, isArchived: false, status: { notIn: ["WON", "LOST"] } },
+    });
+  },
+
   /* ------------------------------- ATS -------------------------------- */
 
   async applicationsPerMonth(): Promise<SeriesPoint[]> {
@@ -215,6 +222,21 @@ export const analyticsRepository = {
     const interviewSuccessRate = interviews > 0 ? Math.round((completed / interviews) * 1000) / 10 : 0;
     const offerAcceptanceRate = offers > 0 ? Math.round((hired / offers) * 1000) / 10 : 0;
     return { interviewSuccessRate, offerAcceptanceRate, openPositions, jobsFilled: filled, hired, rejectedAfterOffer };
+  },
+
+  /** Applications still in the hiring pipeline (not yet hired or rejected). */
+  openApplications(): Promise<number> {
+    return db.application.count({ where: { status: { notIn: ["HIRED", "REJECTED"] } } });
+  },
+
+  /** Published, open job postings. */
+  openJobs(): Promise<number> {
+    return db.job.count({ where: { isPublished: true, isClosed: false, isArchived: false } });
+  },
+
+  /** Interviews scheduled and still in the future. */
+  interviewsUpcoming(): Promise<number> {
+    return db.interview.count({ where: { status: "SCHEDULED", scheduledAt: { gte: new Date() } } });
   },
 
   /* ------------------------------- Blog ------------------------------- */

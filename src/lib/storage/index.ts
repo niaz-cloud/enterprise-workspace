@@ -58,7 +58,10 @@ export async function saveFile(
     const dataUri = `data:${file.mimeType};base64,${file.buffer.toString("base64")}`;
     const result = await cloudinary.uploader.upload(dataUri, {
       resource_type: "auto",
-      folder: `nexoratech/${folder}`,
+      // Only affects the folder prefix for newly uploaded files — existing
+      // Cloudinary public_ids already stored in the database keep their
+      // original "nexoratech/..." prefix and remain valid/unaffected.
+      folder: `midvoy/${folder}`,
       use_filename: true,
       unique_filename: true,
     });
