@@ -1,3 +1,7 @@
+import { redirect } from "next/navigation";
+
+import { checkPermission } from "@/lib/auth-guard";
+import { PERMISSIONS } from "@/lib/permissions";
 import { pmAnalyticsService } from "@/features/projects/services/pm-analytics-service";
 import { ChartCard } from "@/features/analytics/components/chart-card";
 import { DonutChart, BarSeries } from "@/features/analytics/components/charts";
@@ -5,6 +9,9 @@ import { DonutChart, BarSeries } from "@/features/analytics/components/charts";
 const hours = (min: number) => (min / 60).toFixed(1);
 
 export default async function ProjectAnalyticsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { authorized } = await checkPermission(PERMISSIONS.VIEW_PROJECTS);
+  if (!authorized) redirect("/admin");
+
   const { id } = await params;
   const a = await pmAnalyticsService.projectAnalytics(id);
   const completion = a.points.total > 0 ? Math.round((a.points.done / a.points.total) * 100) : 0;

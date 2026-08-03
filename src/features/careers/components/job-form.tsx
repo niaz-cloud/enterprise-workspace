@@ -251,7 +251,7 @@ export function JobForm({
           render={({ field }) => (
             <label className="flex items-center gap-2.5 text-sm text-foreground">
               <Checkbox checked={field.value === true} onCheckedChange={(c) => field.onChange(c === true)} />
-              Published (visible on the public careers page)
+              Published
             </label>
           )}
         />

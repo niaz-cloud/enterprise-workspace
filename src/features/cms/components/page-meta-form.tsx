@@ -58,7 +58,7 @@ export function PageMetaForm({ page }: { page: PageModel }) {
           <PageStatusBadge status={page.status} />
         </div>
         <div className="flex flex-wrap gap-2">
-          {page.status === "PUBLISHED" ? (
+          {!page.isSystem && (page.status === "PUBLISHED" ? (
             <Button variant="outline" size="sm" disabled={isPending} onClick={() => lifecycle(() => unpublishPageAction(page.id))}>
               <EyeOff className="size-3.5" />
               Unpublish
@@ -68,8 +68,8 @@ export function PageMetaForm({ page }: { page: PageModel }) {
               <Eye className="size-3.5" />
               Publish
             </Button>
-          )}
-          {page.status === "ARCHIVED" ? (
+          ))}
+          {!page.isSystem && (page.status === "ARCHIVED" ? (
             <Button variant="outline" size="sm" disabled={isPending} onClick={() => lifecycle(() => restorePageAction(page.id))}>
               <ArchiveRestore className="size-3.5" />
               Restore
@@ -79,10 +79,10 @@ export function PageMetaForm({ page }: { page: PageModel }) {
               <Archive className="size-3.5" />
               Archive
             </Button>
-          )}
+          ))}
           <Button variant="outline" size="sm" render={<Link href={publicHref} target="_blank" />} nativeButton={false}>
             <ExternalLink className="size-3.5" />
-            {page.status === "PUBLISHED" ? "View live" : "Preview"}
+            View live
           </Button>
         </div>
       </div>

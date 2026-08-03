@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Users } from "lucide-react";
+import { ArrowLeft, Users } from "lucide-react";
 
 import { checkPermission } from "@/lib/auth-guard";
 import { PERMISSIONS } from "@/lib/permissions";
@@ -70,17 +70,6 @@ export default async function EditJobPage({
               <Users className="size-3.5" />
               {applicationCount} application{applicationCount === 1 ? "" : "s"}
             </Link>
-            {job.isPublished && !job.isClosed && !job.isArchived && (
-              <Link
-                href={`/careers/${job.slug}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
-              >
-                <ExternalLink className="size-3.5" />
-                View public
-              </Link>
-            )}
           </div>
         </div>
       </div>

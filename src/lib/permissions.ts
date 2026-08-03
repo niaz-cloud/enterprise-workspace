@@ -45,6 +45,10 @@ export const PERMISSIONS = {
   MANAGE_NEWSLETTER: "manage:newsletter",
   MANAGE_SETTINGS: "manage:settings",
   MANAGE_USERS: "manage:users",
+  // Analytics aggregates data across every module, so it is gated separately
+  // from ACCESS_DASHBOARD (which every admin role holds).
+  VIEW_ANALYTICS: "view:analytics",
+  EXPORT_ANALYTICS: "export:analytics",
   // Phase 10 — Project Management
   MANAGE_PROJECTS: "manage:projects",
   MANAGE_CLIENTS: "manage:clients",
@@ -75,6 +79,10 @@ const CMS_PERMISSIONS: Permission[] = [
   PERMISSIONS.DELETE_BLOG,
   PERMISSIONS.MANAGE_CATEGORIES,
   PERMISSIONS.MANAGE_TAGS,
+  PERMISSIONS.MANAGE_NEWSLETTER,
+  // Marketing owns funnel reporting.
+  PERMISSIONS.VIEW_ANALYTICS,
+  PERMISSIONS.EXPORT_ANALYTICS,
 ];
 
 /**
@@ -105,6 +113,8 @@ const PM_MANAGER_PERMISSIONS: Permission[] = [
   PERMISSIONS.VIEW_PROJECTS,
   PERMISSIONS.MEDIA_VIEW,
   PERMISSIONS.MEDIA_UPLOAD,
+  // Delivery reporting, but not the cross-company data export.
+  PERMISSIONS.VIEW_ANALYTICS,
 ];
 
 /** Delivery team members work tasks on projects they belong to. */
@@ -118,7 +128,12 @@ const PM_MEMBER_PERMISSIONS: Permission[] = [
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   [ROLES.SUPER_ADMIN]: ALL_PERMISSIONS,
   [ROLES.MARKETING]: CMS_PERMISSIONS,
-  [ROLES.HR]: [],
+  [ROLES.HR]: [
+    PERMISSIONS.ACCESS_DASHBOARD,
+    PERMISSIONS.MANAGE_CAREERS,
+    PERMISSIONS.MEDIA_VIEW,
+    PERMISSIONS.MEDIA_UPLOAD,
+  ],
   [ROLES.CONTENT_EDITOR]: CONTENT_EDITOR_PERMISSIONS,
   [ROLES.PROJECT_MANAGER]: PM_MANAGER_PERMISSIONS,
   [ROLES.TEAM_LEAD]: [...PM_MEMBER_PERMISSIONS, PERMISSIONS.MEDIA_UPLOAD],

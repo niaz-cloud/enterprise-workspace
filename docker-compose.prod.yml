@@ -1,0 +1,139 @@
+# Production stack: Postgres + the Next.js app + Nginx/Certbot at the edge.
+#
+# Only Nginx publishes ports. Postgres and the app are reachable solely on the
+# internal Docker network, so the database is never exposed to the internet even
+# if the host firewall is misconfigured.
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d
+#
+# See DEPLOYMENT.md for first-run SSL issuance and the operational runbook.
+
+name: midvoy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      # Prevents re-initdb surprises when the volume already holds a cluster.
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./backups:/backups
+    # No `ports:` — Postgres is internal-only. Use the documented
+    # `docker compose exec` recipes in DEPLOYMENT.md for psql access.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [backend]
+    logging: &default-logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    security_opt:
+      - no-new-privileges:true
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-midvoy-app:latest}
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      # Internal DNS name, not localhost — the database is a separate container.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public&connection_limit=10&pool_timeout=20
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET is required}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:?NEXTAUTH_URL is required}
+      AUTH_TRUST_HOST: "true"
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      LEADS_NOTIFY_EMAIL: ${LEADS_NOTIFY_EMAIL:-}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+    volumes:
+      # Local-disk media fallback used when Cloudinary is not configured. Must
+      # outlive image rebuilds, so it is a named volume rather than a bind.
+      - uploads:/app/uploads
+    # No `ports:` — Nginx proxies to app:3000 over the shared network.
+    expose:
+      - "3000"
+    healthcheck:
+      # node's global fetch — no curl/wget needed in the runtime image.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks: [backend, frontend]
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: always
+    depends_on:
+      app:
+        condition: service_started
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    # Reload every 6h so a renewed certificate is picked up without downtime.
+    command: >
+      /bin/sh -c "while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g 'daemon off;'"
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks: [frontend]
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  certbot:
+    image: certbot/certbot:latest
+    restart: always
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    # Certbot exits after each run, so renewal is a sleep loop rather than a
+    # daemon. Twice-daily attempts are Let's Encrypt's own recommendation; a
+    # certificate is only replaced inside its final 30 days.
+    entrypoint: >
+      /bin/sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+    networks: [frontend]
+    logging: *default-logging
+
+volumes:
+  postgres-data:
+  uploads:
+  certbot-conf:
+  certbot-www:
+
+networks:
+  # Split so Nginx can reach the app without also being able to reach Postgres.
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true

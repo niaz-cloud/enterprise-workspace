@@ -25,7 +25,6 @@ function revalidateJobs(id?: string) {
   revalidatePath("/admin/jobs");
   if (id) revalidatePath(`/admin/jobs/${id}`);
   revalidatePath("/admin");
-  revalidatePath("/careers");
 }
 
 function toError(error: unknown, fallback: string): JobActionResult {
@@ -122,7 +121,6 @@ export async function deleteJobAction(id: string): Promise<JobActionResult> {
     await jobService.deleteJob(id, guard.user.id);
     revalidatePath("/admin/jobs");
     revalidatePath("/admin");
-    revalidatePath("/careers");
     return { ok: true };
   } catch (error) {
     return toError(error, "Failed to delete job.");

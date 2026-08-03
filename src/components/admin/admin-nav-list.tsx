@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 
 import { adminNav } from "@/lib/admin-nav";
 import { cn } from "@/lib/utils";
+import { hasPermission } from "@/lib/permissions";
 
-export function AdminNavList({ onNavigate }: { onNavigate?: () => void }) {
+export function AdminNavList({ role, onNavigate }: { role: string; onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Admin" className="flex flex-1 flex-col gap-1 px-3">
-      {adminNav.map((item) => {
+      {adminNav.filter((item) => hasPermission(role, item.permission)).map((item) => {
         const active =
           pathname === item.href ||
           (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));

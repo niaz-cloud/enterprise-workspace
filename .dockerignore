@@ -1,53 +1,45 @@
-# Version control
-.git
-.gitignore
-.github
+# Keep the build context small and, more importantly, keep secrets and host-only
+# artefacts out of the image. Anything listed here is invisible to every stage.
 
-# Env files — never bake secrets into a layer. Examples are safe (no real
-# values) and harmless to include, but nothing else belongs in the image.
-.env
-.env.*
-!.env.example
-!.env.production.example
-
-# Dependencies / build output (regenerated inside the image)
+# Dependencies and build output — reinstalled/rebuilt inside the image. Copying
+# a host node_modules would drag in platform-specific binaries (Prisma engines,
+# sharp) compiled for the host OS.
 node_modules
 .next
 out
-coverage
+dist
+build
 
-# Prisma client is regenerated in-image via `prisma generate` — never copy a
-# host-OS-built copy in (native/platform-specific artifacts, staleness risk).
-src/generated/prisma
+# Secrets. `.env.example` is the committed template and is safe to keep.
+.env
+.env.*
+!.env.example
 
-# Local/dev-only data — must never end up in a built image.
+# Local media uploads — persisted by a Docker volume, never baked into the image.
 uploads
-backups
-*.sql
-*.sql.gz
-*.dump
-*.log
-npm-debug.log*
 
-# Tooling / editor / OS cruft
-.claude
+# VCS, CI, editor, OS
+.git
+.gitignore
+.github
 .vscode
 .idea
-*.swp
 .DS_Store
 Thumbs.db
-*.tmp
 
-# Tests and docs — not needed at runtime, keep image + build context small.
-tests
-docs
+# Docs and agent/tooling files that have no effect on the runtime
 *.md
 !README.md
+.claude
+docs
 
-# Docker/compose files themselves don't need to be in the build context
-Dockerfile
-Dockerfile.*
-.dockerignore
-docker-compose.yml
-compose.production.yml
-Caddyfile
+# Local logs and caches
+*.log
+next-dev*.log
+next-env.d.ts
+tsconfig.tsbuildinfo
+coverage
+.turbo
+
+# Host-side compose/deploy files: the image must not contain its own orchestration
+docker-compose*.yml

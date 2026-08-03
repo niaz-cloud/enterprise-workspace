@@ -22,6 +22,7 @@ export function SeoForm({ pageId, seo }: { pageId: string; seo: SeoModel | null 
     ogTitle: seo?.ogTitle ?? "",
     ogDescription: seo?.ogDescription ?? "",
     ogImageUrl: seo?.ogImageUrl ?? "",
+    twitterCard: seo?.twitterCard ?? "summary_large_image",
     robots: seo?.robots ?? "",
   });
   const [error, setError] = useState<string | null>(null);
@@ -103,6 +104,18 @@ export function SeoForm({ pageId, seo }: { pageId: string; seo: SeoModel | null 
         <div className="space-y-1.5">
           <Label htmlFor="seo-og-description">Open Graph description</Label>
           <Textarea id="seo-og-description" rows={2} value={form.ogDescription} onChange={(e) => field("ogDescription", e.target.value)} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="seo-twitter-card">Twitter card</Label>
+          <select
+            id="seo-twitter-card"
+            value={form.twitterCard}
+            onChange={(e) => field("twitterCard", e.target.value)}
+            className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm text-foreground"
+          >
+            <option value="summary_large_image">Large image</option>
+            <option value="summary">Summary</option>
+          </select>
         </div>
       </div>
 

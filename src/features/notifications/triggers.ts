@@ -13,13 +13,14 @@ function pretty(value: string): string {
  */
 export const notificationTriggers = {
   /* ------------------------------- CRM -------------------------------- */
-  crmNewLead(lead: { id: string; companyName: string; fullName: string }) {
+  crmNewLead(lead: { id: string; companyName: string | null; fullName: string }) {
+    const companyName = lead.companyName || "an unspecified company";
     return notificationService.emit({
       module: "CRM",
       type: "INFO",
       priority: "MEDIUM",
-      title: `New lead: ${lead.companyName}`,
-      body: `${lead.fullName} from ${lead.companyName} submitted an inquiry.`,
+      title: `New lead: ${companyName}`,
+      body: `${lead.fullName} from ${companyName} submitted an inquiry.`,
       url: `/admin/leads/${lead.id}`,
       entityType: "Lead",
       entityId: lead.id,

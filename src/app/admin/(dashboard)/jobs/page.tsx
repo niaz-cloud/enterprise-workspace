@@ -58,7 +58,7 @@ export default async function AdminJobsPage({
             Jobs
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Create, publish, and manage every role across the careers site.
+            Create, publish, and manage recruitment roles.
           </p>
         </div>
         <Button render={<Link href="/admin/jobs/new" />} nativeButton={false}>

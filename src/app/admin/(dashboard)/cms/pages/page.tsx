@@ -7,7 +7,6 @@ import { DataPagination } from "@/components/admin/data-pagination";
 import { pageService } from "@/features/cms/services/page-service";
 import { pageFilterSchema } from "@/features/cms/validation/schemas";
 import { PagesTable } from "@/features/cms/components/pages-table";
-import { CreatePageButton } from "@/features/cms/components/create-page-button";
 
 export const metadata: Metadata = {
   title: "Pages",
@@ -41,10 +40,9 @@ export default async function AdminCmsPagesPage({
             Pages
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Build pages from reusable content sections. Publish when ready.
+            Manage content, media, and SEO for the approved website pages.
           </p>
         </div>
-        <CreatePageButton />
       </div>
 
       <PagesTable items={items} />

@@ -8,8 +8,14 @@ describe("permissions — role-based authorization", () => {
     expect(hasPermission(ROLES.SUPER_ADMIN, PERMISSIONS.CLIENT_PORTAL)).toBe(true);
   });
 
-  it("grants HR no admin permissions (role exists but scope is empty)", () => {
-    expect(getRolePermissions(ROLES.HR)).toEqual([]);
+  it("grants HR the careers and supporting media scope only", () => {
+    expect(getRolePermissions(ROLES.HR)).toEqual([
+      PERMISSIONS.ACCESS_DASHBOARD,
+      PERMISSIONS.MANAGE_CAREERS,
+      PERMISSIONS.MEDIA_VIEW,
+      PERMISSIONS.MEDIA_UPLOAD,
+    ]);
+    expect(hasPermission(ROLES.HR, PERMISSIONS.MANAGE_CAREERS)).toBe(true);
     expect(hasPermission(ROLES.HR, PERMISSIONS.MANAGE_LEADS)).toBe(false);
   });
 

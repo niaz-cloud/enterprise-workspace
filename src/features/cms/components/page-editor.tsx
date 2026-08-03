@@ -73,12 +73,19 @@ export function PageEditor({ page }: { page: PageModel }) {
                 index={i}
                 total={sections.length}
                 onMove={move}
+                structureLocked={page.isSystem}
               />
             ))}
           </div>
         )}
 
-        <AddSectionPicker pageId={page.id} />
+        {page.isSystem ? (
+          <p className="text-xs text-muted-foreground">
+            Section structure is locked to the approved Figma page. Content and media remain editable.
+          </p>
+        ) : (
+          <AddSectionPicker pageId={page.id} />
+        )}
       </div>
 
       <SeoForm pageId={page.id} seo={page.seo} />

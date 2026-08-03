@@ -92,6 +92,7 @@ export const pageService = {
   ) {
     const existing = await pageRepository.findRawById(id);
     if (!existing) throw ApiError.notFound("Page not found");
+    if (existing.isSystem) throw ApiError.badRequest("System page publication state is locked.");
     if (existing.status === status) return;
 
     const action =
@@ -116,6 +117,7 @@ export const pageService = {
   async duplicatePage(id: string, userId: string) {
     const source = await pageRepository.findById(id);
     if (!source) throw ApiError.notFound("Page not found");
+    if (source.isSystem) throw ApiError.badRequest("System pages cannot be duplicated.");
     const slug = await ensureUniqueSlug(slugify(`${source.slug}-copy`));
 
     return db.$transaction(async (tx) => {
@@ -180,6 +182,7 @@ export const pageService = {
   async updateSeo(pageId: string, input: SeoInput, userId: string) {
     const page = await pageRepository.findRawById(pageId);
     if (!page) throw ApiError.notFound("Page not found");
+    if (page.isSystem) throw ApiError.badRequest("System page structure is locked.");
 
     const clean = (v?: string) => (v && v.trim() ? v.trim() : null);
     await db.$transaction(async (tx) => {
@@ -255,6 +258,8 @@ export const pageService = {
   async setSectionPublished(sectionId: string, published: boolean, userId: string) {
     const section = await pageRepository.findSectionById(sectionId);
     if (!section) throw ApiError.notFound("Section not found");
+    const page = await pageRepository.findRawById(section.pageId);
+    if (page?.isSystem) throw ApiError.badRequest("System page structure is locked.");
     if (section.isPublished === published) return;
 
     await db.$transaction(async (tx) => {
@@ -271,6 +276,8 @@ export const pageService = {
   async duplicateSection(sectionId: string, userId: string) {
     const section = await pageRepository.findSectionById(sectionId);
     if (!section) throw ApiError.notFound("Section not found");
+    const page = await pageRepository.findRawById(section.pageId);
+    if (page?.isSystem) throw ApiError.badRequest("System page structure is locked.");
     const nextOrder = (await pageRepository.maxSectionOrder(section.pageId)) + 1;
 
     return db.$transaction(async (tx) => {
@@ -295,6 +302,8 @@ export const pageService = {
   async deleteSection(sectionId: string, userId: string) {
     const section = await pageRepository.findSectionById(sectionId);
     if (!section) throw ApiError.notFound("Section not found");
+    const page = await pageRepository.findRawById(section.pageId);
+    if (page?.isSystem) throw ApiError.badRequest("System page structure is locked.");
 
     await db.$transaction(async (tx) => {
       await logActivity(tx, {
@@ -312,6 +321,7 @@ export const pageService = {
   async reorderSections(pageId: string, orderedIds: string[], userId: string) {
     const page = await pageRepository.findRawById(pageId);
     if (!page) throw ApiError.notFound("Page not found");
+    if (page.isSystem) throw ApiError.badRequest("System page structure is locked.");
     const current = await pageRepository.listSectionsForPage(pageId);
     const currentIds = new Set(current.map((s) => s.id));
     if (

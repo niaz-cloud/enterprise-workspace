@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 
 /**
  * Liveness probe: confirms the Node process is up and able to handle
- * requests. Deliberately does not touch the database — that's /api/ready's
- * job — so a slow/unreachable DB never causes an orchestrator to kill and
- * restart an otherwise-healthy container.
+ * requests. Database availability is checked separately by /api/ready.
  */
 export const dynamic = "force-dynamic";
 

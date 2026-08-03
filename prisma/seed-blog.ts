@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient, type Prisma } from "../src/generated/prisma/client";
+import { FIGMA_ARTICLE_BLOCKS, FIGMA_BLOG_POSTS } from "../src/features/blog/lib/figma-presentation";
 
 const adapter = new PrismaPg(process.env.DATABASE_URL!);
 const db = new PrismaClient({ adapter });
@@ -13,7 +14,7 @@ function id() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-const CATEGORIES = ["Engineering", "Cloud", "AI", "Backend", "Frontend", "DevOps", "Company News", "Careers"];
+const CATEGORIES = ["Articles", "Case Studies", "Funding", "Innovation", "Press Release"];
 const TAGS = ["Next.js", "React", "Node.js", "TypeScript", "Docker", "AWS", "PostgreSQL", "Kubernetes"];
 
 const AUTHORS = [
@@ -21,11 +22,11 @@ const AUTHORS = [
   { name: "Tobias Meyer", position: "Cloud Architect", bio: "Tobias designs resilient cloud infrastructure for European enterprises and writes about DevOps culture.", email: "tobias@midvoy.com", linkedin: "https://linkedin.com/in/tobias", github: null },
 ];
 
-function post(title: string, excerpt: string): { title: string; excerpt: string; content: Prisma.InputJsonValue } {
+function post(title: string, excerpt: string, content?: Prisma.InputJsonValue): { title: string; excerpt: string; content: Prisma.InputJsonValue } {
   return {
     title,
     excerpt,
-    content: [
+    content: content ?? [
       { id: id(), type: "paragraph", data: { text: excerpt } },
       { id: id(), type: "heading", data: { level: 2, text: "Why it matters" } },
       { id: id(), type: "paragraph", data: { text: "Modern engineering teams need reliable, well-architected systems. Here we walk through the practical decisions that shaped our approach and the trade-offs we weighed along the way." } },
@@ -39,11 +40,34 @@ function post(title: string, excerpt: string): { title: string; excerpt: string;
   };
 }
 
-const POSTS = [
-  { ...post("Scaling a Multi-Tenant Platform to 1M Users", "How we re-architected our platform for horizontal scale without downtime."), categories: ["Engineering", "Backend"], tags: ["Node.js", "PostgreSQL", "TypeScript"], featured: true },
-  { ...post("A Pragmatic Guide to Kubernetes for Small Teams", "Kubernetes doesn't have to be overwhelming. Here's our lean setup."), categories: ["Cloud", "DevOps"], tags: ["Kubernetes", "Docker", "AWS"], featured: false },
-  { ...post("Shipping AI Features Without the Hype", "A grounded look at integrating LLMs into production products."), categories: ["AI", "Engineering"], tags: ["TypeScript", "Next.js"], featured: false },
-  { ...post("Frontend Performance: Lessons From Real Projects", "Concrete techniques that made our apps measurably faster."), categories: ["Frontend"], tags: ["React", "Next.js"], featured: false },
+const CATEGORY_NAMES: Record<string, string> = {
+  ARTICLES: "Articles",
+  "CASE STUDIES": "Case Studies",
+  FUNDING: "Funding",
+  INNOVATION: "Innovation",
+  "PRESS RELEASE": "Press Release",
+};
+
+const POSTS = FIGMA_BLOG_POSTS.map((item, index) => ({
+  slug: item.slug,
+  ...post(
+    item.title,
+    index === 0
+      ? "In today's digital age, businesses face the constant challenge of enhancing efficiency, streamlining processes, and driving growth."
+      : item.title,
+    (index === 0 ? FIGMA_ARTICLE_BLOCKS : undefined) as Prisma.InputJsonValue | undefined
+  ),
+  categories: [CATEGORY_NAMES[item.category]],
+  tags: ["Next.js", "React"],
+  featured: index === 0,
+  publishedAt: new Date(item.date),
+}));
+
+const LEGACY_DEMO_SLUGS = [
+  "scaling-a-multi-tenant-platform-to-1m-users",
+  "a-pragmatic-guide-to-kubernetes-for-small-teams",
+  "shipping-ai-features-without-the-hype",
+  "frontend-performance-lessons-from-real-projects",
 ];
 
 async function main() {
@@ -78,40 +102,47 @@ async function main() {
   }
   console.log(`✓ Authors (${AUTHORS.length})`);
 
-  if ((await db.blogPost.count()) > 0) {
-    console.log("• Posts already present — skipped");
-  } else {
-    const now = Date.now();
-    for (let i = 0; i < POSTS.length; i += 1) {
-      const p = POSTS[i];
-      const slug = slugify(p.title);
-      const created = await db.blogPost.create({
-        data: {
+  await db.blogPost.deleteMany({ where: { slug: { in: LEGACY_DEMO_SLUGS } } });
+  for (let i = 0; i < POSTS.length; i += 1) {
+    const p = POSTS[i];
+    const created = await db.blogPost.upsert({
+      where: { slug: p.slug },
+      update: {
+        title: p.title,
+        excerpt: p.excerpt,
+        content: p.content,
+        status: "PUBLISHED",
+        publishedAt: p.publishedAt,
+        readingTime: 4,
+        isFeatured: p.featured,
+      },
+      create: {
           title: p.title,
-          slug,
+          slug: p.slug,
           excerpt: p.excerpt,
           content: p.content,
           status: "PUBLISHED",
-          publishedAt: new Date(now - i * 86400000),
+          publishedAt: p.publishedAt,
           readingTime: 4,
           isFeatured: p.featured,
           authorId: authorIds[i % authorIds.length],
-        },
-      });
-      await db.postCategory.createMany({
-        data: p.categories.map((c) => ({ postId: created.id, categoryId: catMap.get(c)! })),
-        skipDuplicates: true,
-      });
-      await db.postTag.createMany({
-        data: p.tags.map((t) => ({ postId: created.id, tagId: tagMap.get(t)! })),
-        skipDuplicates: true,
-      });
-      await db.blogSeo.create({
-        data: { postId: created.id, title: p.title, description: p.excerpt, keywords: p.tags, robots: "index,follow", twitterCard: "summary_large_image" },
-      });
-    }
-    console.log(`✓ Posts (${POSTS.length})`);
+      },
+    });
+    await db.postCategory.createMany({
+      data: p.categories.map((c) => ({ postId: created.id, categoryId: catMap.get(c)! })),
+      skipDuplicates: true,
+    });
+    await db.postTag.createMany({
+      data: p.tags.map((t) => ({ postId: created.id, tagId: tagMap.get(t)! })),
+      skipDuplicates: true,
+    });
+    await db.blogSeo.upsert({
+      where: { postId: created.id },
+      update: { title: p.title, description: p.excerpt, keywords: p.tags, robots: "index,follow", twitterCard: "summary_large_image" },
+      create: { postId: created.id, title: p.title, description: p.excerpt, keywords: p.tags, robots: "index,follow", twitterCard: "summary_large_image" },
+    });
   }
+  console.log(`✓ Posts (${POSTS.length})`);
 
   console.log("\nBlog seed complete.");
 }

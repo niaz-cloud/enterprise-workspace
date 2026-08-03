@@ -26,6 +26,7 @@ export const publicLeadSchema = z.object({
   serviceInterested: optionalText(160),
   estimatedBudget: optionalText(80),
   projectTimeline: optionalText(80),
+  source: optionalText(80),
   message: z
     .string()
     .trim()

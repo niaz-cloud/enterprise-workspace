@@ -139,8 +139,8 @@ export function PagesTable({ items }: { items: PageListItem[] }) {
                         View live
                       </DropdownMenuItem>
                     )}
-                    <DropdownMenuSeparator />
-                    {page.status === "PUBLISHED" ? (
+                    {!page.isSystem && <DropdownMenuSeparator />}
+                    {!page.isSystem && (page.status === "PUBLISHED" ? (
                       <DropdownMenuItem onClick={() => run(() => unpublishPageAction(page.id))}>
                         <EyeOff className="size-3.5" />
                         Unpublish
@@ -150,8 +150,8 @@ export function PagesTable({ items }: { items: PageListItem[] }) {
                         <Eye className="size-3.5" />
                         Publish
                       </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem
+                    ))}
+                    {!page.isSystem && <DropdownMenuItem
                       onClick={() =>
                         run(
                           () => duplicatePageAction(page.id),
@@ -161,8 +161,8 @@ export function PagesTable({ items }: { items: PageListItem[] }) {
                     >
                       <Copy className="size-3.5" />
                       Duplicate
-                    </DropdownMenuItem>
-                    {page.status === "ARCHIVED" ? (
+                    </DropdownMenuItem>}
+                    {!page.isSystem && (page.status === "ARCHIVED" ? (
                       <DropdownMenuItem onClick={() => run(() => restorePageAction(page.id))}>
                         <ArchiveRestore className="size-3.5" />
                         Restore
@@ -172,7 +172,7 @@ export function PagesTable({ items }: { items: PageListItem[] }) {
                         <Archive className="size-3.5" />
                         Archive
                       </DropdownMenuItem>
-                    )}
+                    ))}
                     {!page.isSystem && (
                       <>
                         <DropdownMenuSeparator />

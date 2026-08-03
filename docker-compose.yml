@@ -1,16 +1,16 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: nexoratech-postgres
+    container_name: midvoy-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: nexoratech
+      POSTGRES_DB: midvoy
     ports:
       - "5434:5432"
     volumes:
-      - nexoratech-postgres-data:/var/lib/postgresql/data
+      - midvoy-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -18,4 +18,4 @@ services:
       retries: 10
 
 volumes:
-  nexoratech-postgres-data:
+  midvoy-postgres-data:

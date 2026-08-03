@@ -40,7 +40,7 @@ export const leadService = {
         estimatedBudget: input.estimatedBudget,
         projectTimeline: input.projectTimeline,
         message: input.message,
-        source: LEAD_SOURCE_CONTACT_FORM,
+        source: input.source ?? LEAD_SOURCE_CONTACT_FORM,
         ipAddress: meta.ipAddress ?? undefined,
       });
 
@@ -56,7 +56,7 @@ export const leadService = {
         entityId: created.id,
         action: ACTIVITY_ACTION.LEAD_CREATED,
         userId: null,
-        metadata: { source: LEAD_SOURCE_CONTACT_FORM },
+        metadata: { source: input.source ?? LEAD_SOURCE_CONTACT_FORM },
       });
 
       return created;

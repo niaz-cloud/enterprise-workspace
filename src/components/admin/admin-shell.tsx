@@ -34,7 +34,7 @@ export function AdminShell({
           </Link>
         </div>
         <div className="flex flex-1 flex-col overflow-y-auto py-4">
-          <AdminNavList />
+          <AdminNavList role={user.role} />
         </div>
         <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
           Midvoy Admin
@@ -50,7 +50,7 @@ export function AdminShell({
             </SheetTitle>
           </SheetHeader>
           <div className="py-4">
-            <AdminNavList onNavigate={() => setMobileOpen(false)} />
+            <AdminNavList role={user.role} onNavigate={() => setMobileOpen(false)} />
           </div>
         </SheetContent>
       </Sheet>

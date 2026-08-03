@@ -21,7 +21,26 @@ export const settingsService = {
   async get(): Promise<CompanySetting> {
     const now = Date.now();
     if (cache && now - cache.at < TTL_MS) return cache.data;
-    const row = await settingsRepository.getRaw();
+
+    let row: CompanySetting | null = null;
+    try {
+      row = await settingsRepository.getRaw();
+    } catch (error) {
+      // Every public page reads this (via MaintenanceGate and the footer), so an
+      // unreachable database would otherwise take the whole marketing site down
+      // — and would make `next build` require a live Postgres, which breaks
+      // hermetic container builds. Serve the compiled defaults instead.
+      //
+      // Note this fails OPEN: maintenanceMode defaults to false, so an outage
+      // shows the site rather than the maintenance screen. That is the right
+      // trade-off for a courtesy flag, but it is not an access control.
+      //
+      // Deliberately not cached — the next read retries instead of pinning
+      // defaults for the whole TTL after the database recovers.
+      console.error("[settings] Database read failed; serving defaults:", error);
+      return defaultSettingsView();
+    }
+
     const data = row ?? defaultSettingsView();
     cache = { data, at: now };
     return data;

@@ -51,11 +51,13 @@ export function SectionCard({
   index,
   total,
   onMove,
+  structureLocked = false,
 }: {
   section: SectionModel;
   index: number;
   total: number;
   onMove: (index: number, dir: -1 | 1) => void;
+  structureLocked?: boolean;
 }) {
   const router = useRouter();
   const def = getSectionDefinition(section.type);
@@ -106,7 +108,7 @@ export function SectionCard({
     <div className="rounded-xl border border-border bg-card">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <div className="flex flex-col">
+          {!structureLocked && <div className="flex flex-col">
             <button
               type="button"
               aria-label="Move up"
@@ -125,7 +127,7 @@ export function SectionCard({
             >
               <ChevronDown className="size-4" />
             </button>
-          </div>
+          </div>}
           <div>
             <p className="text-sm font-semibold text-foreground">{sectionLabel(section.type)}</p>
             <p className="text-xs text-muted-foreground">
@@ -136,7 +138,7 @@ export function SectionCard({
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        {!structureLocked && <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon"
@@ -167,7 +169,7 @@ export function SectionCard({
           >
             <Trash2 className="size-4" />
           </Button>
-        </div>
+        </div>}
       </div>
 
       <div className="space-y-4 p-4">
@@ -258,7 +260,22 @@ function FieldEditor({
                 {field.fields.map((sub) => (
                   <div key={sub.key} className="space-y-1">
                     <Label className="text-xs">{sub.label}</Label>
-                    {sub.type === "textarea" ? (
+                    {sub.type === "image" ? (
+                      <MediaImageInput
+                        value={asString(row[sub.key])}
+                        onChange={(url) => {
+                          const next = items.slice();
+                          next[i] = { ...next[i], [sub.key]: url };
+                          setField(field.key, next);
+                        }}
+                        usage={{
+                          entityType: "CmsSection",
+                          entityId: sectionId,
+                          field: `${field.key}.${i}.${sub.key}`,
+                        }}
+                        label={sub.label}
+                      />
+                    ) : sub.type === "textarea" ? (
                       <Textarea
                         rows={2}
                         value={asString(row[sub.key])}

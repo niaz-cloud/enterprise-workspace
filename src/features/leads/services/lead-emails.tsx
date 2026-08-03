@@ -21,6 +21,7 @@ function notifyAddress(): string {
 export async function sendLeadEmails(lead: Lead): Promise<void> {
   const adminEmail = notifyAddress();
   const adminUrl = `${adminBaseUrl()}/admin/leads/${lead.id}`;
+  const companyName = lead.companyName || "Not provided";
 
   const [confirmation, notification] = await Promise.allSettled([
     sendEmail({
@@ -30,7 +31,7 @@ export async function sendLeadEmails(lead: Lead): Promise<void> {
       react: (
         <LeadConfirmationEmail
           fullName={lead.fullName}
-          companyName={lead.companyName}
+          companyName={companyName}
           serviceInterested={lead.serviceInterested}
           message={lead.message}
         />
@@ -38,12 +39,12 @@ export async function sendLeadEmails(lead: Lead): Promise<void> {
     }),
     sendEmail({
       to: adminEmail,
-      subject: `New lead: ${lead.companyName} — ${lead.fullName}`,
+      subject: `New lead: ${companyName} — ${lead.fullName}`,
       replyTo: lead.email,
       react: (
         <LeadNotificationEmail
           fullName={lead.fullName}
-          companyName={lead.companyName}
+          companyName={companyName}
           email={lead.email}
           phone={lead.phone}
           country={lead.country}
